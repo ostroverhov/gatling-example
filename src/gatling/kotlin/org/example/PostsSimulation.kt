@@ -11,12 +11,24 @@ class PostsSimulation : Simulation() {
         .baseUrl(System.getProperty("baseUrl", "https://jsonplaceholder.typicode.com"))
         .acceptHeader("application/json")
 
+    private val getPosts = exec(
+        http("GET_/posts")
+            .get("/posts")
+            .check(status().`is`(200))
+            .check(jsonPath("$[0].id").exists())
+    )
+
+    private val getPost1 = exec(
+        http("GET_/posts/1")
+            .get("/posts/1")
+            .check(status().`is`(200))
+            .check(jsonPath("$.id").exists())
+    )
+
     private val scn = scenario("GET_posts")
-        .exec(
-            http("GET_/posts")
-                .get("/posts")
-                .check(status().`is`(200))
-                .check(jsonPath("$[0].id").exists())
+        .randomSwitch().on(
+            percent(20.0).then(getPosts),
+            percent(80.0).then(getPost1)
         )
 
     init {

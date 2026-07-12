@@ -346,14 +346,14 @@
         },
         {
           "datasource": "InfluxDB",
-          "query": "SELECT mean(\"e\") AS \"Baseline RPS\" FROM (SELECT elapsed(\"count\", 1s) AS \"e\" FROM \"$archive\".\"gatling\" WHERE \"request\" = 'allRequests' AND \"status\" = 'all' AND \"simulation\" =~ /^${simulation:regex}$/ AND \"run\" = '${baseline_run}' AND $timeFilter GROUP BY time(1s))",
+          "query": "SELECT mean(\"e\") AS \"Baseline RPS\" FROM (SELECT elapsed(last(\"count\"), 1s) AS \"e\" FROM \"$archive\".\"gatling\" WHERE \"request\" = 'allRequests' AND \"status\" = 'all' AND \"simulation\" =~ /^${simulation:regex}$/ AND \"run\" = '${baseline_run}' AND $timeFilter GROUP BY time(1s))",
           "rawQuery": true,
           "refId": "C",
           "resultFormat": "table"
         },
         {
           "datasource": "InfluxDB",
-          "query": "SELECT mean(\"e\") AS \"Current RPS\" FROM (SELECT elapsed(\"count\", 1s) AS \"e\" FROM \"$archive\".\"gatling\" WHERE \"request\" = 'allRequests' AND \"status\" = 'all' AND \"simulation\" =~ /^${simulation:regex}$/ AND \"run\" = '${current_run}' AND $timeFilter GROUP BY time(1s))",
+          "query": "SELECT mean(\"e\") AS \"Current RPS\" FROM (SELECT elapsed(last(\"count\"), 1s) AS \"e\" FROM \"$archive\".\"gatling\" WHERE \"request\" = 'allRequests' AND \"status\" = 'all' AND \"simulation\" =~ /^${simulation:regex}$/ AND \"run\" = '${current_run}' AND $timeFilter GROUP BY time(1s))",
           "rawQuery": true,
           "refId": "D",
           "resultFormat": "table"
