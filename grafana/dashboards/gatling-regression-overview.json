@@ -146,6 +146,15 @@
       "transformations": [
         { "id": "merge", "options": {} },
         {
+          "id": "groupBy",
+          "options": {
+            "fields": {
+              "ok": { "aggregations": ["lastNotNull"], "operation": "aggregate" },
+              "ko": { "aggregations": ["lastNotNull"], "operation": "aggregate" }
+            }
+          }
+        },
+        {
           "id": "calculateField",
           "options": {
             "alias": "total",
@@ -213,6 +222,15 @@
       "title": "Δ p95 vs baseline",
       "transformations": [
         { "id": "merge", "options": {} },
+        {
+          "id": "groupBy",
+          "options": {
+            "fields": {
+              "baseline_p95": { "aggregations": ["lastNotNull"], "operation": "aggregate" },
+              "current_p95": { "aggregations": ["lastNotNull"], "operation": "aggregate" }
+            }
+          }
+        },
         {
           "id": "calculateField",
           "options": {
@@ -376,6 +394,23 @@
       "title": "Summary: baseline vs current",
       "transformations": [
         { "id": "merge", "options": {} },
+        {
+          "id": "groupBy",
+          "options": {
+            "fields": {
+              "Baseline p95 (ms)": { "aggregations": ["lastNotNull"], "operation": "aggregate" },
+              "Current p95 (ms)": { "aggregations": ["lastNotNull"], "operation": "aggregate" },
+              "Baseline p99 (ms)": { "aggregations": ["lastNotNull"], "operation": "aggregate" },
+              "Current p99 (ms)": { "aggregations": ["lastNotNull"], "operation": "aggregate" },
+              "Baseline mean (ms)": { "aggregations": ["lastNotNull"], "operation": "aggregate" },
+              "Current mean (ms)": { "aggregations": ["lastNotNull"], "operation": "aggregate" },
+              "Baseline RPS": { "aggregations": ["lastNotNull"], "operation": "aggregate" },
+              "Current RPS": { "aggregations": ["lastNotNull"], "operation": "aggregate" },
+              "ok": { "aggregations": ["lastNotNull"], "operation": "aggregate" },
+              "ko": { "aggregations": ["lastNotNull"], "operation": "aggregate" }
+            }
+          }
+        },
         {
           "id": "calculateField",
           "options": {
