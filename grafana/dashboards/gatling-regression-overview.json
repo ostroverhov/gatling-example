@@ -1,0 +1,666 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "description": "Compare baseline vs current Gatling run to detect latency and error regressions after code changes.",
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "links": [
+    {
+      "icon": "dashboard",
+      "title": "Run History",
+      "type": "link",
+      "url": "/d/gatlingRunHistory/gatling-run-history"
+    },
+    {
+      "icon": "dashboard",
+      "title": "Run Overlay",
+      "type": "link",
+      "url": "/d/gatlingRunOverlay/gatling-run-overlay?var-baseline_run=${baseline_run}&var-current_run=${current_run}&var-simulation=${simulation}"
+    }
+  ],
+  "panels": [
+    {
+      "gridPos": { "h": 3, "w": 24, "x": 0, "y": 0 },
+      "id": 100,
+      "options": {
+        "code": { "language": "markdown", "showLineNumbers": false },
+        "content": "**Regression check:** compare **Baseline** (`${baseline_run}`) vs **Current** (`${current_run}`) for `${simulation}`. Pick baseline = last known good run (e.g. main branch). Run ID may include git commit when available (`v2.gatling.<timestamp>-<sha>.<region>.<users>`)."
+      },
+      "title": "How to read",
+      "type": "text"
+    },
+    {
+      "datasource": "InfluxDB",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "#EAB839", "value": 500 },
+              { "color": "red", "value": 1000 }
+            ]
+          },
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 3 },
+      "id": 1,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "/^p95$/", "values": false },
+        "textMode": "value_and_name"
+      },
+      "targets": [
+        {
+          "datasource": "InfluxDB",
+          "query": "SELECT percentile(\"percentiles95\", 95) AS \"p95\" FROM \"$archive\".\"gatling\" WHERE \"request\" = 'allRequests' AND \"status\" = 'ok' AND \"simulation\" =~ /^${simulation:regex}$/ AND \"run\" = '${current_run}' AND $timeFilter",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "table"
+        }
+      ],
+      "title": "Current p95",
+      "type": "stat"
+    },
+    {
+      "datasource": "InfluxDB",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "#EAB839", "value": 800 },
+              { "color": "red", "value": 1500 }
+            ]
+          },
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 3 },
+      "id": 2,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "/^p99$/", "values": false },
+        "textMode": "value_and_name"
+      },
+      "targets": [
+        {
+          "datasource": "InfluxDB",
+          "query": "SELECT percentile(\"percentiles99\", 99) AS \"p99\" FROM \"$archive\".\"gatling\" WHERE \"request\" = 'allRequests' AND \"status\" = 'ok' AND \"simulation\" =~ /^${simulation:regex}$/ AND \"run\" = '${current_run}' AND $timeFilter",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "table"
+        }
+      ],
+      "title": "Current p99",
+      "type": "stat"
+    },
+    {
+      "datasource": "InfluxDB",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "#EAB839", "value": 0.05 },
+              { "color": "red", "value": 0.1 }
+            ]
+          },
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 3 },
+      "id": 3,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "/^error_rate$/", "values": false },
+        "textMode": "value_and_name"
+      },
+      "targets": [
+        {
+          "datasource": "InfluxDB",
+          "query": "SELECT sum(\"count\") AS \"ok\" FROM \"$archive\".\"gatling\" WHERE \"request\" = 'allRequests' AND \"status\" = 'ok' AND \"simulation\" =~ /^${simulation:regex}$/ AND \"run\" = '${current_run}' AND $timeFilter",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "table"
+        },
+        {
+          "datasource": "InfluxDB",
+          "query": "SELECT sum(\"count\") AS \"ko\" FROM \"$archive\".\"gatling\" WHERE \"request\" = 'allRequests' AND \"status\" = 'ko' AND \"simulation\" =~ /^${simulation:regex}$/ AND \"run\" = '${current_run}' AND $timeFilter",
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "table"
+        }
+      ],
+      "title": "Current error rate",
+      "transformations": [
+        { "id": "merge", "options": {} },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "total",
+            "binary": { "left": "ok", "operator": "+", "right": "ko" },
+            "mode": "binary",
+            "reduce": { "reducer": "sum" }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "error_rate",
+            "binary": { "left": "ko", "operator": "/", "right": "total" },
+            "mode": "binary",
+            "reduce": { "reducer": "sum" }
+          }
+        }
+      ],
+      "type": "stat"
+    },
+    {
+      "datasource": "InfluxDB",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "#EAB839", "value": 10 },
+              { "color": "red", "value": 20 }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 3 },
+      "id": 4,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "/^delta_p95_pct$/", "values": false },
+        "textMode": "value_and_name"
+      },
+      "targets": [
+        {
+          "datasource": "InfluxDB",
+          "query": "SELECT percentile(\"percentiles95\", 95) AS \"baseline_p95\" FROM \"$archive\".\"gatling\" WHERE \"request\" = 'allRequests' AND \"status\" = 'ok' AND \"simulation\" =~ /^${simulation:regex}$/ AND \"run\" = '${baseline_run}' AND $timeFilter",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "table"
+        },
+        {
+          "datasource": "InfluxDB",
+          "query": "SELECT percentile(\"percentiles95\", 95) AS \"current_p95\" FROM \"$archive\".\"gatling\" WHERE \"request\" = 'allRequests' AND \"status\" = 'ok' AND \"simulation\" =~ /^${simulation:regex}$/ AND \"run\" = '${current_run}' AND $timeFilter",
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "table"
+        }
+      ],
+      "title": "Δ p95 vs baseline",
+      "transformations": [
+        { "id": "merge", "options": {} },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "delta_p95",
+            "binary": { "left": "current_p95", "operator": "-", "right": "baseline_p95" },
+            "mode": "binary",
+            "reduce": { "reducer": "sum" }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "delta_p95_pct",
+            "binary": { "left": "delta_p95", "operator": "/", "right": "baseline_p95" },
+            "mode": "binary",
+            "reduce": { "reducer": "sum" }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "delta_p95_pct",
+            "binary": { "left": "delta_p95_pct", "operator": "*", "right": "100" },
+            "mode": "binary",
+            "reduce": { "reducer": "sum" }
+          }
+        }
+      ],
+      "type": "stat"
+    },
+    {
+      "datasource": "InfluxDB",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": { "type": "auto" },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [{ "color": "green", "value": null }]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "Δ p95 %" },
+            "properties": [
+              { "id": "unit", "value": "percent" },
+              { "id": "decimals", "value": 1 },
+              { "id": "custom.cellOptions", "value": { "mode": "gradient", "type": "color-background" } },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    { "color": "green", "value": null },
+                    { "color": "#EAB839", "value": 10 },
+                    { "color": "red", "value": 20 }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Δ p99 %" },
+            "properties": [
+              { "id": "unit", "value": "percent" },
+              { "id": "decimals", "value": 1 },
+              { "id": "custom.cellOptions", "value": { "mode": "gradient", "type": "color-background" } },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    { "color": "green", "value": null },
+                    { "color": "#EAB839", "value": 10 },
+                    { "color": "red", "value": 20 }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": { "id": "byRegexp", "options": ".*p9[59].*\\(ms\\)" },
+            "properties": [{ "id": "unit", "value": "ms" }, { "id": "decimals", "value": 0 }]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Error rate %" },
+            "properties": [
+              { "id": "unit", "value": "percent" },
+              { "id": "decimals", "value": 2 },
+              { "id": "custom.cellOptions", "value": { "mode": "gradient", "type": "color-background" } },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    { "color": "green", "value": null },
+                    { "color": "#EAB839", "value": 0.05 },
+                    { "color": "red", "value": 0.1 }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 7 },
+      "id": 5,
+      "options": {
+        "cellHeight": "sm",
+        "footer": { "countRows": false, "fields": "", "reducer": ["sum"], "show": false },
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "datasource": "InfluxDB",
+          "query": "SELECT percentile(\"percentiles95\", 95) AS \"Baseline p95 (ms)\", percentile(\"percentiles99\", 99) AS \"Baseline p99 (ms)\", mean(\"mean\") AS \"Baseline mean (ms)\" FROM \"$archive\".\"gatling\" WHERE \"request\" = 'allRequests' AND \"status\" = 'ok' AND \"simulation\" =~ /^${simulation:regex}$/ AND \"run\" = '${baseline_run}' AND $timeFilter",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "table"
+        },
+        {
+          "datasource": "InfluxDB",
+          "query": "SELECT percentile(\"percentiles95\", 95) AS \"Current p95 (ms)\", percentile(\"percentiles99\", 99) AS \"Current p99 (ms)\", mean(\"mean\") AS \"Current mean (ms)\" FROM \"$archive\".\"gatling\" WHERE \"request\" = 'allRequests' AND \"status\" = 'ok' AND \"simulation\" =~ /^${simulation:regex}$/ AND \"run\" = '${current_run}' AND $timeFilter",
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "table"
+        },
+        {
+          "datasource": "InfluxDB",
+          "query": "SELECT mean(\"e\") AS \"Baseline RPS\" FROM (SELECT elapsed(\"count\", 1s) AS \"e\" FROM \"$archive\".\"gatling\" WHERE \"request\" = 'allRequests' AND \"status\" = 'all' AND \"simulation\" =~ /^${simulation:regex}$/ AND \"run\" = '${baseline_run}' AND $timeFilter GROUP BY time(1s))",
+          "rawQuery": true,
+          "refId": "C",
+          "resultFormat": "table"
+        },
+        {
+          "datasource": "InfluxDB",
+          "query": "SELECT mean(\"e\") AS \"Current RPS\" FROM (SELECT elapsed(\"count\", 1s) AS \"e\" FROM \"$archive\".\"gatling\" WHERE \"request\" = 'allRequests' AND \"status\" = 'all' AND \"simulation\" =~ /^${simulation:regex}$/ AND \"run\" = '${current_run}' AND $timeFilter GROUP BY time(1s))",
+          "rawQuery": true,
+          "refId": "D",
+          "resultFormat": "table"
+        },
+        {
+          "datasource": "InfluxDB",
+          "query": "SELECT sum(\"count\") AS \"ok\" FROM \"$archive\".\"gatling\" WHERE \"request\" = 'allRequests' AND \"status\" = 'ok' AND \"simulation\" =~ /^${simulation:regex}$/ AND \"run\" = '${current_run}' AND $timeFilter",
+          "rawQuery": true,
+          "refId": "E",
+          "resultFormat": "table"
+        },
+        {
+          "datasource": "InfluxDB",
+          "query": "SELECT sum(\"count\") AS \"ko\" FROM \"$archive\".\"gatling\" WHERE \"request\" = 'allRequests' AND \"status\" = 'ko' AND \"simulation\" =~ /^${simulation:regex}$/ AND \"run\" = '${current_run}' AND $timeFilter",
+          "rawQuery": true,
+          "refId": "F",
+          "resultFormat": "table"
+        }
+      ],
+      "title": "Summary: baseline vs current",
+      "transformations": [
+        { "id": "merge", "options": {} },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Δ p95 (ms)",
+            "binary": { "left": "Current p95 (ms)", "operator": "-", "right": "Baseline p95 (ms)" },
+            "mode": "binary",
+            "reduce": { "reducer": "sum" }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Δ p95 %",
+            "binary": { "left": "Δ p95 (ms)", "operator": "/", "right": "Baseline p95 (ms)" },
+            "mode": "binary",
+            "reduce": { "reducer": "sum" }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Δ p95 %",
+            "binary": { "left": "Δ p95 %", "operator": "*", "right": "100" },
+            "mode": "binary",
+            "reduce": { "reducer": "sum" }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Δ p99 %",
+            "binary": { "left": "Current p99 (ms)", "operator": "-", "right": "Baseline p99 (ms)" },
+            "mode": "binary",
+            "reduce": { "reducer": "sum" }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Δ p99 %",
+            "binary": { "left": "Δ p99 %", "operator": "/", "right": "Baseline p99 (ms)" },
+            "mode": "binary",
+            "reduce": { "reducer": "sum" }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Δ p99 %",
+            "binary": { "left": "Δ p99 %", "operator": "*", "right": "100" },
+            "mode": "binary",
+            "reduce": { "reducer": "sum" }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "total",
+            "binary": { "left": "ok", "operator": "+", "right": "ko" },
+            "mode": "binary",
+            "reduce": { "reducer": "sum" }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Error rate %",
+            "binary": { "left": "ko", "operator": "/", "right": "total" },
+            "mode": "binary",
+            "reduce": { "reducer": "sum" }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Error rate %",
+            "binary": { "left": "Error rate %", "operator": "*", "right": "100" },
+            "mode": "binary",
+            "reduce": { "reducer": "sum" }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": { "Time": true, "ko": true, "ok": true, "total": true },
+            "indexByName": {
+              "Baseline p95 (ms)": 0,
+              "Current p95 (ms)": 1,
+              "Δ p95 (ms)": 2,
+              "Δ p95 %": 3,
+              "Baseline p99 (ms)": 4,
+              "Current p99 (ms)": 5,
+              "Δ p99 %": 6,
+              "Baseline mean (ms)": 7,
+              "Current mean (ms)": 8,
+              "Baseline RPS": 9,
+              "Current RPS": 10,
+              "Error rate %": 11
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "InfluxDB",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": { "type": "auto" },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [{ "color": "green", "value": null }]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "Δ p95 %" },
+            "properties": [
+              { "id": "unit", "value": "percent" },
+              { "id": "decimals", "value": 1 },
+              { "id": "custom.cellOptions", "value": { "mode": "gradient", "type": "color-background" } },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    { "color": "green", "value": null },
+                    { "color": "#EAB839", "value": 10 },
+                    { "color": "red", "value": 20 }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": { "id": "byRegexp", "options": "p95 \\(ms\\)" },
+            "properties": [{ "id": "unit", "value": "ms" }, { "id": "decimals", "value": 0 }]
+          }
+        ]
+      },
+      "gridPos": { "h": 12, "w": 24, "x": 0, "y": 15 },
+      "id": 7,
+      "options": {
+        "cellHeight": "sm",
+        "footer": { "countRows": false, "fields": "", "reducer": ["sum"], "show": false },
+        "showHeader": true,
+        "sortBy": [{ "desc": true, "displayName": "Δ p95 %" }]
+      },
+      "targets": [
+        {
+          "datasource": "InfluxDB",
+          "query": "SELECT percentile(\"percentiles95\", 95) AS \"Baseline p95 (ms)\" FROM \"$archive\".\"gatling\" WHERE \"status\" = 'ok' AND \"simulation\" =~ /^${simulation:regex}$/ AND \"request\" != 'allRequests' AND \"run\" = '${baseline_run}' AND $timeFilter GROUP BY \"request\"",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "table"
+        },
+        {
+          "datasource": "InfluxDB",
+          "query": "SELECT percentile(\"percentiles95\", 95) AS \"Current p95 (ms)\" FROM \"$archive\".\"gatling\" WHERE \"status\" = 'ok' AND \"simulation\" =~ /^${simulation:regex}$/ AND \"request\" != 'allRequests' AND \"run\" = '${current_run}' AND $timeFilter GROUP BY \"request\"",
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "table"
+        }
+      ],
+      "title": "Per-request breakdown",
+      "transformations": [
+        { "id": "joinByField", "options": { "byField": "request", "mode": "outer" } },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Δ p95 (ms)",
+            "binary": { "left": "Current p95 (ms)", "operator": "-", "right": "Baseline p95 (ms)" },
+            "mode": "binary",
+            "reduce": { "reducer": "sum" }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Δ p95 %",
+            "binary": { "left": "Δ p95 (ms)", "operator": "/", "right": "Baseline p95 (ms)" },
+            "mode": "binary",
+            "reduce": { "reducer": "sum" }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Δ p95 %",
+            "binary": { "left": "Δ p95 %", "operator": "*", "right": "100" },
+            "mode": "binary",
+            "reduce": { "reducer": "sum" }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": { "Time": true, "Time 1": true, "Time 2": true },
+            "renameByName": { "request": "Request" }
+          }
+        }
+      ],
+      "type": "table"
+    }
+  ],
+  "refresh": "",
+  "schemaVersion": 39,
+  "tags": ["gatling", "regression"],
+  "templating": {
+    "list": [
+      {
+        "current": { "selected": false, "text": "autogen", "value": "autogen" },
+        "datasource": "InfluxDB",
+        "definition": "SHOW RETENTION POLICIES",
+        "hide": 2,
+        "includeAll": false,
+        "name": "archive",
+        "query": "SHOW RETENTION POLICIES",
+        "refresh": 1,
+        "regex": "^autogen$",
+        "type": "query"
+      },
+      {
+        "current": { "selected": false, "text": "All", "value": "$__all" },
+        "datasource": "InfluxDB",
+        "definition": "SELECT DISTINCT(\"simulation\") FROM (SELECT last(\"mean\") FROM \"$archive\".\"gatling\" GROUP BY \"simulation\") WHERE $timeFilter",
+        "includeAll": false,
+        "label": "Simulation",
+        "multi": false,
+        "name": "simulation",
+        "query": "SELECT DISTINCT(\"simulation\") FROM (SELECT last(\"mean\") FROM \"$archive\".\"gatling\" GROUP BY \"simulation\") WHERE $timeFilter",
+        "refresh": 2,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": { "selected": false, "text": "", "value": "" },
+        "datasource": "InfluxDB",
+        "definition": "SHOW TAG VALUES FROM \"$archive\".\"gatling\" WITH KEY = \"run\" WHERE $timeFilter",
+        "includeAll": false,
+        "label": "Baseline run",
+        "multi": false,
+        "name": "baseline_run",
+        "query": "SHOW TAG VALUES FROM \"$archive\".\"gatling\" WITH KEY = \"run\" WHERE $timeFilter",
+        "refresh": 2,
+        "sort": 2,
+        "type": "query"
+      },
+      {
+        "current": { "selected": false, "text": "", "value": "" },
+        "datasource": "InfluxDB",
+        "definition": "SHOW TAG VALUES FROM \"$archive\".\"gatling\" WITH KEY = \"run\" WHERE $timeFilter",
+        "includeAll": false,
+        "label": "Current run",
+        "multi": false,
+        "name": "current_run",
+        "query": "SHOW TAG VALUES FROM \"$archive\".\"gatling\" WITH KEY = \"run\" WHERE $timeFilter",
+        "refresh": 2,
+        "sort": 2,
+        "type": "query"
+      }
+    ]
+  },
+  "time": { "from": "now-30d", "to": "now" },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Gatling Regression Overview",
+  "uid": "gatlingRegression",
+  "version": 1
+}

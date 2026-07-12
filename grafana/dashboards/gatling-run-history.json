@@ -1,0 +1,464 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "description": "Trend of Gatling runs over time to spot gradual performance degradation across releases.",
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "links": [
+    {
+      "icon": "dashboard",
+      "title": "Regression Overview",
+      "type": "link",
+      "url": "/d/gatlingRegression/gatling-regression-overview"
+    }
+  ],
+  "panels": [
+    {
+      "gridPos": { "h": 3, "w": 24, "x": 0, "y": 0 },
+      "id": 100,
+      "options": {
+        "code": { "language": "markdown", "showLineNumbers": false },
+        "content": "Each point/bar = one **run** (`run` tag). Use this view after several CI or local runs to see if p95/p99 or error rate drifts upward. Click a run in the table to copy its ID for **Regression Overview**."
+      },
+      "title": "How to read",
+      "type": "text"
+    },
+    {
+      "datasource": "InfluxDB",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "none",
+            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 6,
+            "scaleDistribution": { "type": "linear" },
+            "showPoints": "always",
+            "spanNulls": false,
+            "stacking": { "group": "A", "mode": "none" },
+            "thresholdsStyle": { "mode": "line+area" }
+          },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "red", "value": 500 }
+            ]
+          },
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 9, "w": 12, "x": 0, "y": 3 },
+      "id": 1,
+      "options": {
+        "legend": { "calcs": ["lastNotNull"], "displayMode": "table", "placement": "bottom", "showLegend": true },
+        "tooltip": { "hideZeros": false, "mode": "multi", "sort": "none" }
+      },
+      "targets": [
+        {
+          "datasource": "InfluxDB",
+          "query": "SELECT percentile(\"percentiles95\", 95) AS \"p95\" FROM \"$archive\".\"gatling\" WHERE \"request\" = 'allRequests' AND \"status\" = 'ok' AND \"simulation\" =~ /^${simulation:regex}$/ AND $timeFilter GROUP BY \"run\"",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series"
+        }
+      ],
+      "title": "p95 latency trend by run",
+      "type": "timeseries"
+    },
+    {
+      "datasource": "InfluxDB",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 6,
+            "showPoints": "always",
+            "spanNulls": false,
+            "stacking": { "group": "A", "mode": "none" },
+            "thresholdsStyle": { "mode": "line+area" }
+          },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "red", "value": 1000 }
+            ]
+          },
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 9, "w": 12, "x": 12, "y": 3 },
+      "id": 2,
+      "options": {
+        "legend": { "calcs": ["lastNotNull"], "displayMode": "table", "placement": "bottom", "showLegend": true },
+        "tooltip": { "hideZeros": false, "mode": "multi", "sort": "none" }
+      },
+      "targets": [
+        {
+          "datasource": "InfluxDB",
+          "query": "SELECT percentile(\"percentiles99\", 99) AS \"p99\" FROM \"$archive\".\"gatling\" WHERE \"request\" = 'allRequests' AND \"status\" = 'ok' AND \"simulation\" =~ /^${simulation:regex}$/ AND $timeFilter GROUP BY \"run\"",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series"
+        }
+      ],
+      "title": "p99 latency trend by run",
+      "type": "timeseries"
+    },
+    {
+      "datasource": "InfluxDB",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "lineWidth": 1,
+            "pointSize": 5,
+            "showPoints": "never",
+            "stacking": { "group": "A", "mode": "none" },
+            "thresholdsStyle": { "mode": "off" }
+          },
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "red", "value": 0.1 }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 12 },
+      "id": 3,
+      "options": {
+        "legend": { "calcs": [], "displayMode": "list", "placement": "bottom", "showLegend": false },
+        "tooltip": { "hideZeros": false, "mode": "single", "sort": "none" }
+      },
+      "targets": [
+        {
+          "datasource": "InfluxDB",
+          "query": "SELECT sum(\"count\") AS \"ok\" FROM \"$archive\".\"gatling\" WHERE \"request\" = 'allRequests' AND \"status\" = 'ok' AND \"simulation\" =~ /^${simulation:regex}$/ AND $timeFilter GROUP BY \"run\"",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "table"
+        },
+        {
+          "datasource": "InfluxDB",
+          "query": "SELECT sum(\"count\") AS \"ko\" FROM \"$archive\".\"gatling\" WHERE \"request\" = 'allRequests' AND \"status\" = 'ko' AND \"simulation\" =~ /^${simulation:regex}$/ AND $timeFilter GROUP BY \"run\"",
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "table"
+        }
+      ],
+      "title": "Error rate by run",
+      "transformations": [
+        { "id": "seriesToColumns", "options": { "byField": "run" } },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "total",
+            "binary": { "left": "ok", "operator": "+", "right": "ko" },
+            "mode": "binary",
+            "reduce": { "reducer": "sum" }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Error rate %",
+            "binary": { "left": "ko", "operator": "/", "right": "total" },
+            "mode": "binary",
+            "reduce": { "reducer": "sum" }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Error rate %",
+            "binary": { "left": "Error rate %", "operator": "*", "right": "100" },
+            "mode": "binary",
+            "reduce": { "reducer": "sum" }
+          }
+        },
+        { "id": "organize", "options": { "excludeByName": { "Time": true, "ok": true, "ko": true, "total": true } } }
+      ],
+      "type": "timeseries"
+    },
+    {
+      "datasource": "InfluxDB",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2,
+            "pointSize": 6,
+            "showPoints": "always",
+            "stacking": { "group": "A", "mode": "none" }
+          },
+          "decimals": 1,
+          "unit": "reqps"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 12 },
+      "id": 4,
+      "options": {
+        "legend": { "calcs": ["mean"], "displayMode": "table", "placement": "bottom", "showLegend": true },
+        "tooltip": { "hideZeros": false, "mode": "multi", "sort": "none" }
+      },
+      "targets": [
+        {
+          "datasource": "InfluxDB",
+          "query": "SELECT mean(\"e\") AS \"avg_rps\" FROM (SELECT elapsed(\"count\", 1s) AS \"e\" FROM \"$archive\".\"gatling\" WHERE \"request\" = 'allRequests' AND \"status\" = 'all' AND \"simulation\" =~ /^${simulation:regex}$/ AND $timeFilter GROUP BY time(1s), \"run\") GROUP BY \"run\"",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series"
+        }
+      ],
+      "title": "Average throughput by run",
+      "type": "timeseries"
+    },
+    {
+      "datasource": "InfluxDB",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": { "type": "auto" },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [{ "color": "green", "value": null }]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "p95 (ms)" },
+            "properties": [
+              { "id": "unit", "value": "ms" },
+              { "id": "decimals", "value": 0 },
+              {
+                "id": "custom.cellOptions",
+                "value": { "mode": "gradient", "type": "color-background" }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    { "color": "green", "value": null },
+                    { "color": "#EAB839", "value": 500 },
+                    { "color": "red", "value": 1000 }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "p99 (ms)" },
+            "properties": [{ "id": "unit", "value": "ms" }, { "id": "decimals", "value": 0 }]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Error rate %" },
+            "properties": [
+              { "id": "unit", "value": "percent" },
+              { "id": "decimals", "value": 2 },
+              {
+                "id": "custom.cellOptions",
+                "value": { "mode": "gradient", "type": "color-background" }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    { "color": "green", "value": null },
+                    { "color": "#EAB839", "value": 0.05 },
+                    { "color": "red", "value": 0.1 }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "SLO p95" },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  { "options": { "PASS": { "color": "green", "index": 0, "text": "PASS" } }, "type": "value" },
+                  { "options": { "FAIL": { "color": "red", "index": 1, "text": "FAIL" } }, "type": "value" }
+                ]
+              },
+              { "id": "custom.cellOptions", "value": { "type": "color-text" } }
+            ]
+          }
+        ]
+      },
+      "gridPos": { "h": 11, "w": 24, "x": 0, "y": 20 },
+      "id": 5,
+      "options": {
+        "cellHeight": "sm",
+        "footer": { "countRows": false, "fields": "", "reducer": ["sum"], "show": false },
+        "showHeader": true,
+        "sortBy": [{ "desc": true, "displayName": "Time" }]
+      },
+      "targets": [
+        {
+          "datasource": "InfluxDB",
+          "query": "SELECT percentile(\"percentiles95\", 95) AS \"p95\", percentile(\"percentiles99\", 99) AS \"p99\", mean(\"mean\") AS \"mean\" FROM \"$archive\".\"gatling\" WHERE \"request\" = 'allRequests' AND \"status\" = 'ok' AND \"simulation\" =~ /^${simulation:regex}$/ AND $timeFilter GROUP BY \"run\"",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "table"
+        },
+        {
+          "datasource": "InfluxDB",
+          "query": "SELECT sum(\"count\") AS \"ok\" FROM \"$archive\".\"gatling\" WHERE \"request\" = 'allRequests' AND \"status\" = 'ok' AND \"simulation\" =~ /^${simulation:regex}$/ AND $timeFilter GROUP BY \"run\"",
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "table"
+        },
+        {
+          "datasource": "InfluxDB",
+          "query": "SELECT sum(\"count\") AS \"ko\" FROM \"$archive\".\"gatling\" WHERE \"request\" = 'allRequests' AND \"status\" = 'ko' AND \"simulation\" =~ /^${simulation:regex}$/ AND $timeFilter GROUP BY \"run\"",
+          "rawQuery": true,
+          "refId": "C",
+          "resultFormat": "table"
+        },
+        {
+          "datasource": "InfluxDB",
+          "query": "SELECT mean(\"e\") AS \"avg_rps\" FROM (SELECT elapsed(\"count\", 1s) AS \"e\" FROM \"$archive\".\"gatling\" WHERE \"request\" = 'allRequests' AND \"status\" = 'all' AND \"simulation\" =~ /^${simulation:regex}$/ AND $timeFilter GROUP BY time(1s), \"run\") GROUP BY \"run\"",
+          "rawQuery": true,
+          "refId": "D",
+          "resultFormat": "table"
+        }
+      ],
+      "title": "All runs summary",
+      "transformations": [
+        { "id": "seriesToColumns", "options": { "byField": "run" } },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "total",
+            "binary": { "left": "ok", "operator": "+", "right": "ko" },
+            "mode": "binary",
+            "reduce": { "reducer": "sum" }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Error rate %",
+            "binary": { "left": "ko", "operator": "/", "right": "total" },
+            "mode": "binary",
+            "reduce": { "reducer": "sum" }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Error rate %",
+            "binary": { "left": "Error rate %", "operator": "*", "right": "100" },
+            "mode": "binary",
+            "reduce": { "reducer": "sum" }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": { "Time": true, "Time 1": true, "Time 2": true, "Time 3": true, "ok": true, "ko": true, "total": true },
+            "renameByName": {
+              "avg_rps": "Avg RPS",
+              "mean": "Mean (ms)",
+              "p95": "p95 (ms)",
+              "p99": "p99 (ms)",
+              "run": "Run ID"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    }
+  ],
+  "refresh": "",
+  "schemaVersion": 39,
+  "tags": ["gatling", "history", "trend"],
+  "templating": {
+    "list": [
+      {
+        "current": { "selected": false, "text": "autogen", "value": "autogen" },
+        "datasource": "InfluxDB",
+        "definition": "SHOW RETENTION POLICIES",
+        "hide": 2,
+        "includeAll": false,
+        "name": "archive",
+        "query": "SHOW RETENTION POLICIES",
+        "refresh": 1,
+        "regex": "^autogen$",
+        "type": "query"
+      },
+      {
+        "current": { "selected": false, "text": "All", "value": "$__all" },
+        "datasource": "InfluxDB",
+        "definition": "SELECT DISTINCT(\"simulation\") FROM (SELECT last(\"mean\") FROM \"$archive\".\"gatling\" GROUP BY \"simulation\") WHERE $timeFilter",
+        "includeAll": false,
+        "label": "Simulation",
+        "multi": false,
+        "name": "simulation",
+        "query": "SELECT DISTINCT(\"simulation\") FROM (SELECT last(\"mean\") FROM \"$archive\".\"gatling\" GROUP BY \"simulation\") WHERE $timeFilter",
+        "refresh": 2,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": { "selected": true, "text": "500", "value": "500" },
+        "label": "SLO p95 (ms)",
+        "name": "slo_p95_ms",
+        "options": [{ "selected": true, "text": "500", "value": "500" }],
+        "query": "500",
+        "type": "constant"
+      }
+    ]
+  },
+  "time": { "from": "now-30d", "to": "now" },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Gatling Run History",
+  "uid": "gatlingRunHistory",
+  "version": 1
+}
