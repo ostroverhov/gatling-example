@@ -6,20 +6,7 @@
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 1,
-  "links": [
-    {
-      "icon": "dashboard",
-      "title": "Run History",
-      "type": "link",
-      "url": "/d/gatlingRunHistory/gatling-run-history"
-    },
-    {
-      "icon": "dashboard",
-      "title": "Run Overlay",
-      "type": "link",
-      "url": "/d/gatlingRunOverlay/gatling-run-overlay?var-baseline_run=${baseline_run}&var-current_run=${current_run}&var-simulation=${simulation}"
-    }
-  ],
+  "links": [],
   "panels": [
     {
       "gridPos": { "h": 3, "w": 24, "x": 0, "y": 0 },

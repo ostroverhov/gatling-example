@@ -37,12 +37,9 @@ docker compose up -d --remove-orphans
 
 - **Gatling Report Trend** — сравнение прогонов (таблица)
 - **Gatling Report** — детальный вид, похожий на HTML-отчёт Gatling
-- **Gatling** — live-графики (RPS, ошибки, перцентили)
 - **Gatling Regression Overview** — baseline vs current: Δ p95/p99, error rate, per-request breakdown
-- **Gatling Run History** — тренд p95/p99/error rate по всем прогонам
-- **Gatling Run Overlay** — наложение двух прогонов (RPS, latency, KO/s)
 
-**Workflow «до/после правки»:** после деплоя запустите тест → откройте **Gatling Run History** (тренд) → в **Gatling Regression Overview** выберите baseline = последний good run, current = свежий прогон → при необходимости **Gatling Run Overlay** для формы нагрузки.
+**Workflow «до/после правки»:** после деплоя запустите тест → в **Gatling Regression Overview** выберите baseline = последний good run, current = свежий прогон.
 
 Если после обновления репозитория остаётся старый дашборд **Gatling Overview (Prometheus)** (из прежнего стека), удалите его в UI или выполните:
 
@@ -121,7 +118,4 @@ curl -G "http://localhost:8086/query" \
 | [grafana/provisioning/dashboards/dashboards.yml](grafana/provisioning/dashboards/dashboards.yml) | провиженинг папки дашбордов |
 | [grafana/dashboards/gatling-report-trend2.json](grafana/dashboards/gatling-report-trend2.json) | дашборд Gatling Report Trend |
 | [grafana/dashboards/grafana-report_rev3.json](grafana/dashboards/grafana-report_rev3.json) | дашборд Gatling Report |
-| [grafana/dashboards/gatling-dashboard.json](grafana/dashboards/gatling-dashboard.json) | live-дашборд Gatling |
 | [grafana/dashboards/gatling-regression-overview.json](grafana/dashboards/gatling-regression-overview.json) | baseline vs current (регрессии) |
-| [grafana/dashboards/gatling-run-history.json](grafana/dashboards/gatling-run-history.json) | тренд прогонов |
-| [grafana/dashboards/gatling-run-overlay.json](grafana/dashboards/gatling-run-overlay.json) | overlay двух прогонов |
