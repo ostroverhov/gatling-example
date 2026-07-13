@@ -916,7 +916,6 @@
   ],
   "refresh": "",
   "schemaVersion": 39,
-  "tags": ["gatling", "regression"],
   "templating": {
     "list": [
       {
