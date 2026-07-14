@@ -45,8 +45,21 @@ gatling {
         val stamp = ZonedDateTime.now(ZoneOffset.UTC).format(DateTimeFormatter.ofPattern("yyyy-MM-dd-HH-mm-ss"))
         val region = System.getProperty("loadRegion", "local")
         val users = System.getProperty("loadUsers", "1")
+        val commit = System.getenv("CI_COMMIT_SHORT_SHA")
+            ?: System.getProperty("loadCommit")
+            ?: runCatching {
+                ProcessBuilder("git", "rev-parse", "--short", "HEAD")
+                    .redirectErrorStream(true)
+                    .start()
+                    .inputStream
+                    .bufferedReader()
+                    .readText()
+                    .trim()
+                    .takeIf { it.isNotEmpty() && !it.contains(' ') }
+            }.getOrNull()
+        val runId = if (commit != null) "$stamp-$commit" else stamp
         systemProperties = mapOf(
-            "gatling.data.graphite.rootPathPrefix" to "v2.gatling.$stamp.$region.$users",
+            "gatling.data.graphite.rootPathPrefix" to "v2.gatling.$runId.$region.$users",
         )
     }
 }

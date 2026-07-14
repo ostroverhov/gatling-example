@@ -33,11 +33,13 @@ docker compose up -d --remove-orphans
 
 ### Дашборды Grafana (папка Gatling)
 
-Провиженятся из `grafana/dashboards/` (оригиналы из [performance-test-monitoring](https://github.com/georgescaria/performance-test-monitoring)):
+Провиженятся из `grafana/dashboards/` (оригиналы из [performance-test-monitoring](https://github.com/georgescaria/performance-test-monitoring), плюс дашборды для сравнения прогонов):
 
 - **Gatling Report Trend** — сравнение прогонов (таблица)
 - **Gatling Report** — детальный вид, похожий на HTML-отчёт Gatling
-- **Gatling** — live-графики (RPS, ошибки, перцентили)
+- **Gatling Regression Overview** — baseline vs current: Δ p95/p99, error rate, per-request breakdown
+
+**Workflow «до/после правки»:** после деплоя запустите тест → в **Gatling Regression Overview** выберите baseline = последний good run, current = свежий прогон.
 
 Если после обновления репозитория остаётся старый дашборд **Gatling Overview (Prometheus)** (из прежнего стека), удалите его в UI или выполните:
 
@@ -77,7 +79,7 @@ docker compose up -d --force-recreate grafana
 
 Дашборды **Gatling Report** / **Gatling Report Trend** группируют данные по тегу Influx **`run`**. Он появляется только если путь Graphite попадает под шаблоны **`v2.gatling.*`** в [`influxdb.conf`](influxdb.conf).
 
-При запуске через **`./gradlew gatlingRun`** в [`build.gradle.kts`](build.gradle.kts) автоматически задаётся уникальный префикс вида `v2.gatling.<UTC-время>.local.1` (регион и число пользователей можно переопределить: `-DloadRegion=eu` `-DloadUsers=10`). Тогда в таблице «Test Run Links» заполняется колонка **Run ID**, а прогоны не сливаются.
+При запуске через **`./gradlew gatlingRun`** в [`build.gradle.kts`](build.gradle.kts) автоматически задаётся уникальный префикс вида `v2.gatling.<UTC-время>[-<git-sha>].<region>.<users>` (регион и число пользователей можно переопределить: `-DloadRegion=eu` `-DloadUsers=10`; commit берётся из `git rev-parse`, `CI_COMMIT_SHORT_SHA` или `-DloadCommit=abc1234`). Тогда в таблице «Test Run Links» заполняется колонка **Run ID**, а прогоны не сливаются.
 
 Чтобы задать префикс вручную (в т.ч. без v2), передай его Gradle:
 
@@ -116,4 +118,4 @@ curl -G "http://localhost:8086/query" \
 | [grafana/provisioning/dashboards/dashboards.yml](grafana/provisioning/dashboards/dashboards.yml) | провиженинг папки дашбордов |
 | [grafana/dashboards/gatling-report-trend2.json](grafana/dashboards/gatling-report-trend2.json) | дашборд Gatling Report Trend |
 | [grafana/dashboards/grafana-report_rev3.json](grafana/dashboards/grafana-report_rev3.json) | дашборд Gatling Report |
-| [grafana/dashboards/gatling-dashboard.json](grafana/dashboards/gatling-dashboard.json) | live-дашборд Gatling |
+| [grafana/dashboards/gatling-regression-overview.json](grafana/dashboards/gatling-regression-overview.json) | baseline vs current (регрессии) |
