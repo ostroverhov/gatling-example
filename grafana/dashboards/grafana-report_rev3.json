@@ -270,7 +270,7 @@
       "fillGradient": 0,
       "gridPos": {
         "h": 13,
-        "w": 6,
+        "w": 12,
         "x": 0,
         "y": 11
       },
@@ -509,8 +509,8 @@
       "format": "none",
       "gridPos": {
         "h": 13,
-        "w": 2,
-        "x": 6,
+        "w": 12,
+        "x": 12,
         "y": 11
       },
       "id": 887,
@@ -678,1267 +678,352 @@
       "valueName": "total"
     },
     {
-      "columns": [],
-      "datasource": "InfluxDB",
-      "description": "#### STATISTICS\nwith filter by\n\n* simulation = ```$simulation```\n* request =~ ```$request```",
+      "content": "",
+      "datasource": null,
       "fieldConfig": {
         "defaults": {
           "custom": {}
         },
         "overrides": []
       },
-      "fontSize": "100%",
       "gridPos": {
-        "h": 13,
-        "w": 16,
-        "x": 8,
-        "y": 11
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 24
       },
-      "id": 664,
-      "links": [],
-      "maxPerRow": 3,
-      "pageSize": null,
-      "repeatDirection": "h",
-      "scroll": true,
-      "showHeader": true,
-      "sort": {
-        "col": 2,
-        "desc": true
+      "id": 1537,
+      "mode": "markdown",
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "STATISTICS",
+      "transparent": true,
+      "type": "text"
+    },
+    {
+      "datasource": "InfluxDB",
+      "description": "Total / OK / KO / %KO by request",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "OK"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "gradient",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "rgba(160, 178, 40, 0.6)",
+                      "value": null
+                    },
+                    {
+                      "color": "rgb(160, 178, 40)",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "KO"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "gradient",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "rgba(226, 77, 66, 0.6)",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "% KO"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "gradient",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "#EAB839",
+                      "value": 0.05
+                    },
+                    {
+                      "color": "red",
+                      "value": 0.1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
       },
-      "styles": [
-        {
-          "$$hashKey": "object:551",
-          "alias": "Time",
-          "align": "auto",
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "pattern": "Time",
-          "type": "hidden"
+      "gridPos": {
+        "h": 12,
+        "w": 24,
+        "x": 0,
+        "y": 25
+      },
+      "id": 1538,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
         },
-        {
-          "$$hashKey": "object:552",
-          "alias": "",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [
-            "rgba(245, 54, 54, 0.9)",
-            "rgba(237, 129, 40, 0.89)",
-            "rgba(50, 172, 45, 0.97)"
-          ],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 0,
-          "mappingType": 1,
-          "pattern": "Total",
-          "thresholds": [],
-          "type": "number",
-          "unit": "none"
-        },
-        {
-          "$$hashKey": "object:553",
-          "alias": "",
-          "align": "auto",
-          "colorMode": "cell",
-          "colors": [
-            "rgba(160, 178, 40, 0.6)",
-            "rgb(160, 178, 40)",
-            "rgb(160, 178, 40)"
-          ],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 0,
-          "mappingType": 1,
-          "pattern": "OK",
-          "thresholds": [
-            "1",
-            "2"
-          ],
-          "type": "number",
-          "unit": "none"
-        },
-        {
-          "$$hashKey": "object:554",
-          "alias": "",
-          "align": "auto",
-          "colorMode": "cell",
-          "colors": [
-            "rgba(226, 77, 66, 0.6)",
-            "#e24d42",
-            "#e24d42"
-          ],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 0,
-          "mappingType": 1,
-          "pattern": "KO",
-          "thresholds": [
-            "1",
-            "1200"
-          ],
-          "type": "number",
-          "unit": "none"
-        },
-        {
-          "$$hashKey": "object:555",
-          "alias": "",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [
-            "rgba(50, 172, 45, 0.97)",
-            "rgba(237, 129, 40, 0.89)",
-            "rgba(245, 54, 54, 0.9)"
-          ],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 0,
-          "mappingType": 1,
-          "pattern": "Mean",
-          "thresholds": [
-            "800",
-            "1200"
-          ],
-          "type": "number",
-          "unit": "none"
-        },
-        {
-          "$$hashKey": "object:556",
-          "alias": "",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [
-            "rgba(160, 178, 40, 0.3)",
-            "rgba(237, 129, 40, 0.89)",
-            "rgba(245, 54, 54, 0.9)"
-          ],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 0,
-          "mappingType": 1,
-          "pattern": "Max",
-          "thresholds": [
-            ""
-          ],
-          "type": "number",
-          "unit": "none"
-        },
-        {
-          "$$hashKey": "object:557",
-          "alias": "",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [
-            "rgba(50, 172, 45, 0.97)",
-            "rgba(237, 129, 40, 0.89)",
-            "rgba(245, 54, 54, 0.9)"
-          ],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 0,
-          "mappingType": 1,
-          "pattern": "Min",
-          "thresholds": [
-            "800",
-            "1200"
-          ],
-          "type": "number",
-          "unit": "none"
-        },
-        {
-          "$$hashKey": "object:558",
-          "alias": "",
-          "align": "auto",
-          "colorMode": "value",
-          "colors": [
-            "rgb(125, 125, 125)",
-            "rgb(125, 125, 125)",
-            "rgb(125, 125, 125)"
-          ],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 0,
-          "mappingType": 1,
-          "pattern": "/^[0-9]+th pct$/",
-          "thresholds": [
-            "-2",
-            "-1"
-          ],
-          "type": "number",
-          "unit": "none"
-        },
-        {
-          "$$hashKey": "object:559",
-          "alias": "Std Dev",
-          "align": "auto",
-          "colorMode": "value",
-          "colors": [
-            "rgb(125, 125, 125)",
-            "rgb(125, 125, 125)",
-            "rgb(125, 125, 125)"
-          ],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 0,
-          "mappingType": 1,
-          "pattern": "Std dev",
-          "thresholds": [
-            "0",
-            "1"
-          ],
-          "type": "number",
-          "unit": "none"
-        },
-        {
-          "$$hashKey": "object:560",
-          "alias": "",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [
-            "rgba(245, 54, 54, 0.9)",
-            "rgba(237, 129, 40, 0.89)",
-            "rgba(50, 172, 45, 0.97)"
-          ],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
-          "mappingType": 2,
-          "pattern": "simulation",
-          "preserveFormat": false,
-          "rangeMaps": [],
-          "sanitize": true,
-          "thresholds": [],
-          "type": "hidden",
-          "unit": "short",
-          "valueMaps": []
-        },
-        {
-          "$$hashKey": "object:561",
-          "alias": "",
-          "align": "auto",
-          "colorMode": "cell",
-          "colors": [
-            "rgba(226, 77, 66, 0.6)",
-            "rgb(226, 77, 66)",
-            "rgb(226, 77, 66)"
-          ],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 0,
-          "mappingType": 1,
-          "pattern": "% KO",
-          "thresholds": [
-            "0.0000000000001",
-            "10"
-          ],
-          "type": "number",
-          "unit": "percentunit"
-        },
-        {
-          "$$hashKey": "object:562",
-          "alias": "Requests",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [
-            "rgba(245, 54, 54, 0.9)",
-            "rgba(237, 129, 40, 0.89)",
-            "rgba(50, 172, 45, 0.97)"
-          ],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
-          "mappingType": 1,
-          "pattern": "request",
-          "preserveFormat": true,
-          "sanitize": true,
-          "thresholds": [
-            ""
-          ],
-          "type": "string",
-          "unit": "short",
-          "valueMaps": [
-            {
-              "$$hashKey": "object:706",
-              "text": "<b>Global Information</b>",
-              "value": "allRequests"
-            }
-          ]
-        },
-        {
-          "$$hashKey": "object:563",
-          "alias": "Group (level 1)",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [
-            "rgba(245, 54, 54, 0.9)",
-            "rgba(237, 129, 40, 0.89)",
-            "rgba(50, 172, 45, 0.97)"
-          ],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
-          "link": false,
-          "mappingType": 1,
-          "pattern": "group1",
-          "preserveFormat": false,
-          "sanitize": false,
-          "thresholds": [
-            ""
-          ],
-          "type": "string",
-          "unit": "short",
-          "valueMaps": []
-        },
-        {
-          "$$hashKey": "object:564",
-          "alias": "Group (level 2)",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [
-            "rgba(245, 54, 54, 0.9)",
-            "rgba(237, 129, 40, 0.89)",
-            "rgba(50, 172, 45, 0.97)"
-          ],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
-          "mappingType": 1,
-          "pattern": "group2",
-          "thresholds": [],
-          "type": "string",
-          "unit": "short"
-        },
-        {
-          "$$hashKey": "object:565",
-          "alias": "Group (level 3)",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [
-            "rgba(245, 54, 54, 0.9)",
-            "rgba(237, 129, 40, 0.89)",
-            "rgba(50, 172, 45, 0.97)"
-          ],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
-          "mappingType": 1,
-          "pattern": "group3",
-          "thresholds": [
-            ""
-          ],
-          "type": "string",
-          "unit": "short"
-        },
-        {
-          "$$hashKey": "object:566",
-          "alias": "",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [
-            "rgba(245, 54, 54, 0.9)",
-            "rgba(237, 129, 40, 0.89)",
-            "rgba(50, 172, 45, 0.97)"
-          ],
-          "decimals": 0,
-          "pattern": "/.*/",
-          "thresholds": [],
-          "type": "number",
-          "unit": "none"
-        }
-      ],
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Total"
+          }
+        ]
+      },
+      "pluginVersion": "10.0.0",
       "targets": [
         {
-          "alias": "",
-          "groupBy": [
-            {
-              "params": [
-                "simulation"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "group1"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "group2"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "request"
-              ],
-              "type": "tag"
-            }
-          ],
-          "hide": false,
-          "measurement": "gatling",
-          "orderByTime": "ASC",
-          "policy": "default",
-          "query": "-- time = 0,  Total, level 3+\nSELECT (first(\"T\") + last(\"T\") - first(\"T\")) as \"Total\" FROM (SELECT sum(\"count\") as \"T\" FROM \"$archive\".\"gatling\" WHERE (\"status\" = 'all') AND (\"simulation\" =~ /^$simulation$/) AND (\"request\" =~ /^$request$/) AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '') AND (\"group\"::integer >= 3 AND \"group1\"=~/^$group1$/ AND \"group2\"=~/^$group2$/ AND \"group3\"=~/^$group3$/) AND $timeFilter GROUP BY \"request\", \"group1\", \"group2\", \"group3\") GROUP BY \"request\", \"group1\", \"group2\", \"group3\"",
-          "rawQuery": true,
-          "refId": "N",
-          "resultFormat": "table",
-          "select": [
-            [
-              {
-                "params": [
-                  "count"
-                ],
-                "type": "field"
-              },
-              {
-                "params": [],
-                "type": "sum"
-              },
-              {
-                "params": [
-                  "KO"
-                ],
-                "type": "alias"
-              }
-            ]
-          ],
-          "tags": [
-            {
-              "key": "status",
-              "operator": "=",
-              "value": "ko"
-            }
-          ]
-        },
-        {
-          "groupBy": [
-            {
-              "params": [
-                "simulation"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "group1"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "group2"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "request"
-              ],
-              "type": "tag"
-            }
-          ],
-          "hide": false,
-          "measurement": "gatling",
-          "orderByTime": "ASC",
-          "policy": "default",
-          "query": "-- time = 0,  Total, level 2\nSELECT (first(\"T\") + last(\"T\") - first(\"T\")) as \"Total\" FROM (SELECT sum(\"count\") as \"T\" FROM \"$archive\".\"gatling\" WHERE (\"status\" = 'all') AND (\"simulation\" =~ /^$simulation$/) AND (\"request\" =~ /^$request$/) AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '') AND ((\"group\"='2' AND \"group1\"=~/^$group1$/ AND \"group2\"=~/^$group2$/)) AND $timeFilter GROUP BY \"request\", \"group1\", \"group2\") GROUP BY \"request\", \"group1\", \"group2\"",
-          "rawQuery": true,
-          "refId": "L",
-          "resultFormat": "table",
-          "select": [
-            [
-              {
-                "params": [
-                  "count"
-                ],
-                "type": "field"
-              },
-              {
-                "params": [],
-                "type": "sum"
-              },
-              {
-                "params": [
-                  "KO"
-                ],
-                "type": "alias"
-              }
-            ]
-          ],
-          "tags": [
-            {
-              "key": "status",
-              "operator": "=",
-              "value": "ko"
-            }
-          ]
-        },
-        {
-          "groupBy": [
-            {
-              "params": [
-                "simulation"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "group1"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "group2"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "request"
-              ],
-              "type": "tag"
-            }
-          ],
-          "hide": false,
-          "measurement": "gatling",
-          "orderByTime": "ASC",
-          "policy": "default",
-          "query": "-- time = 0,  Total, level 1\nSELECT (first(\"T\") + last(\"T\") - first(\"T\")) as \"Total\" FROM (SELECT sum(\"count\") as \"T\" FROM \"$archive\".\"gatling\" WHERE (\"status\" = 'all') AND (\"simulation\" =~ /^$simulation$/) AND (\"request\" =~ /^$request$/) AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '') AND ((\"group\"='1' AND \"group1\"=~/^$group1$/)) AND $timeFilter GROUP BY \"request\", \"group1\") GROUP BY \"request\", \"group1\"",
-          "rawQuery": true,
-          "refId": "D",
-          "resultFormat": "table",
-          "select": [
-            [
-              {
-                "params": [
-                  "count"
-                ],
-                "type": "field"
-              },
-              {
-                "params": [],
-                "type": "sum"
-              },
-              {
-                "params": [
-                  "KO"
-                ],
-                "type": "alias"
-              }
-            ]
-          ],
-          "tags": [
-            {
-              "key": "status",
-              "operator": "=",
-              "value": "ko"
-            }
-          ]
-        },
-        {
-          "groupBy": [
-            {
-              "params": [
-                "simulation"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "group1"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "group2"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "request"
-              ],
-              "type": "tag"
-            }
-          ],
-          "hide": false,
-          "measurement": "gatling",
-          "orderByTime": "ASC",
-          "policy": "default",
-          "query": "-- time = 0,  Total, level 0\nSELECT (first(\"T\") + last(\"T\") - first(\"T\")) as \"Total\" FROM (SELECT sum(\"count\") as \"T\" FROM \"$archive\".\"gatling\" WHERE (\"status\" = 'all') AND (\"simulation\" =~ /^$simulation$/) AND (\"request\" =~ /^$request$/ OR \"request\" = 'allRequests') AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '') AND (\"group\" = '0' OR \"group\" = '')  AND $timeFilter GROUP BY \"request\") GROUP BY \"request\"",
-          "rawQuery": true,
-          "refId": "K",
-          "resultFormat": "table",
-          "select": [
-            [
-              {
-                "params": [
-                  "count"
-                ],
-                "type": "field"
-              },
-              {
-                "params": [],
-                "type": "sum"
-              },
-              {
-                "params": [
-                  "KO"
-                ],
-                "type": "alias"
-              }
-            ]
-          ],
-          "tags": [
-            {
-              "key": "status",
-              "operator": "=",
-              "value": "ko"
-            }
-          ]
-        },
-        {
-          "groupBy": [
-            {
-              "params": [
-                "simulation"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "group1"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "group2"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "request"
-              ],
-              "type": "tag"
-            }
-          ],
-          "hide": false,
-          "measurement": "gatling",
-          "orderByTime": "ASC",
-          "policy": "default",
-          "query": "-- time = 0,  OK, level 3+\nSELECT (first(\"T\") + last(\"T\") - first(\"T\")) as \"OK\" FROM (SELECT sum(\"count\") as \"T\" FROM \"$archive\".\"gatling\" WHERE (\"status\" = 'ok') AND (\"simulation\" =~ /^$simulation$/) AND (\"request\" =~ /^$request$/) AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '') AND (\"group\"::integer >= 3 AND \"group1\"=~/^$group1$/ AND \"group2\"=~/^$group2$/ AND \"group3\"=~/^$group3$/) AND $timeFilter GROUP BY \"request\", \"group1\", \"group2\", \"group3\") GROUP BY \"request\", \"group1\", \"group2\", \"group3\"",
-          "rawQuery": true,
-          "refId": "O",
-          "resultFormat": "table",
-          "select": [
-            [
-              {
-                "params": [
-                  "count"
-                ],
-                "type": "field"
-              },
-              {
-                "params": [],
-                "type": "sum"
-              },
-              {
-                "params": [
-                  "KO"
-                ],
-                "type": "alias"
-              }
-            ]
-          ],
-          "tags": [
-            {
-              "key": "status",
-              "operator": "=",
-              "value": "ko"
-            }
-          ]
-        },
-        {
-          "groupBy": [
-            {
-              "params": [
-                "simulation"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "group1"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "group2"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "request"
-              ],
-              "type": "tag"
-            }
-          ],
-          "hide": false,
-          "measurement": "gatling",
-          "orderByTime": "ASC",
-          "policy": "default",
-          "query": "-- time = 0,  OK, level 2\nSELECT (first(\"T\") + last(\"T\") - first(\"T\")) as \"OK\" FROM (SELECT sum(\"count\") as \"T\" FROM \"$archive\".\"gatling\" WHERE (\"status\" = 'ok') AND (\"simulation\" =~ /^$simulation$/) AND (\"request\" =~ /^$request$/) AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '') AND ((\"group\"='2' AND \"group1\"=~/^$group1$/ AND \"group2\"=~/^$group2$/)) AND $timeFilter GROUP BY \"request\", \"group1\", \"group2\") GROUP BY \"request\", \"group1\", \"group2\"",
-          "rawQuery": true,
-          "refId": "P",
-          "resultFormat": "table",
-          "select": [
-            [
-              {
-                "params": [
-                  "count"
-                ],
-                "type": "field"
-              },
-              {
-                "params": [],
-                "type": "sum"
-              },
-              {
-                "params": [
-                  "KO"
-                ],
-                "type": "alias"
-              }
-            ]
-          ],
-          "tags": [
-            {
-              "key": "status",
-              "operator": "=",
-              "value": "ko"
-            }
-          ]
-        },
-        {
-          "groupBy": [
-            {
-              "params": [
-                "simulation"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "group1"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "group2"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "request"
-              ],
-              "type": "tag"
-            }
-          ],
-          "hide": false,
-          "measurement": "gatling",
-          "orderByTime": "ASC",
-          "policy": "default",
-          "query": "-- time = 0,  OK, level 1\nSELECT (first(\"T\") + last(\"T\") - first(\"T\")) as \"OK\" FROM (SELECT sum(\"count\") as \"T\" FROM \"$archive\".\"gatling\" WHERE (\"status\" = 'ok') AND (\"simulation\" =~ /^$simulation$/) AND (\"request\" =~ /^$request$/) AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '') AND ((\"group\"='1' AND \"group1\"=~/^$group1$/)) AND $timeFilter GROUP BY \"request\", \"group1\") GROUP BY \"request\", \"group1\"",
-          "rawQuery": true,
-          "refId": "Q",
-          "resultFormat": "table",
-          "select": [
-            [
-              {
-                "params": [
-                  "count"
-                ],
-                "type": "field"
-              },
-              {
-                "params": [],
-                "type": "sum"
-              },
-              {
-                "params": [
-                  "KO"
-                ],
-                "type": "alias"
-              }
-            ]
-          ],
-          "tags": [
-            {
-              "key": "status",
-              "operator": "=",
-              "value": "ko"
-            }
-          ]
-        },
-        {
-          "groupBy": [
-            {
-              "params": [
-                "simulation"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "group1"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "group2"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "request"
-              ],
-              "type": "tag"
-            }
-          ],
-          "hide": false,
-          "measurement": "gatling",
-          "orderByTime": "ASC",
-          "policy": "default",
-          "query": "-- time = 0,  OK, level 0\nSELECT (first(\"T\") + last(\"T\") - first(\"T\")) as \"OK\" FROM (SELECT sum(\"count\") as \"T\" FROM \"$archive\".\"gatling\" WHERE (\"status\" = 'ok') AND (\"simulation\" =~ /^$simulation$/) AND (\"request\" =~ /^$request$/ OR \"request\" = 'allRequests') AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '') AND (\"group\" = '0' OR \"group\" = '')  AND $timeFilter GROUP BY \"request\") GROUP BY \"request\"",
-          "rawQuery": true,
-          "refId": "F",
-          "resultFormat": "table",
-          "select": [
-            [
-              {
-                "params": [
-                  "count"
-                ],
-                "type": "field"
-              },
-              {
-                "params": [],
-                "type": "sum"
-              },
-              {
-                "params": [
-                  "KO"
-                ],
-                "type": "alias"
-              }
-            ]
-          ],
-          "tags": [
-            {
-              "key": "status",
-              "operator": "=",
-              "value": "ko"
-            }
-          ]
-        },
-        {
-          "groupBy": [
-            {
-              "params": [
-                "simulation"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "group1"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "group2"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "request"
-              ],
-              "type": "tag"
-            }
-          ],
-          "hide": false,
-          "measurement": "gatling",
-          "orderByTime": "ASC",
-          "policy": "default",
-          "query": "-- time = 0,  KO, level 3+\nSELECT (first(\"T\") + last(\"T\") - first(\"T\")) as \"KO\" FROM (SELECT sum(\"count\") as \"T\" FROM \"$archive\".\"gatling\" WHERE (\"status\" = 'ko') AND (\"simulation\" =~ /^$simulation$/) AND (\"request\" =~ /^$request$/) AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '') AND (\"group\"::integer >= 3 AND \"group1\"=~/^$group1$/ AND \"group2\"=~/^$group2$/ AND \"group3\"=~/^$group3$/) AND $timeFilter GROUP BY \"request\", \"group1\", \"group2\", \"group3\") GROUP BY \"request\", \"group1\", \"group2\", \"group3\"",
-          "rawQuery": true,
-          "refId": "R",
-          "resultFormat": "table",
-          "select": [
-            [
-              {
-                "params": [
-                  "count"
-                ],
-                "type": "field"
-              },
-              {
-                "params": [],
-                "type": "sum"
-              },
-              {
-                "params": [
-                  "KO"
-                ],
-                "type": "alias"
-              }
-            ]
-          ],
-          "tags": [
-            {
-              "key": "status",
-              "operator": "=",
-              "value": "ko"
-            }
-          ]
-        },
-        {
-          "groupBy": [
-            {
-              "params": [
-                "simulation"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "group1"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "group2"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "request"
-              ],
-              "type": "tag"
-            }
-          ],
-          "hide": false,
-          "measurement": "gatling",
-          "orderByTime": "ASC",
-          "policy": "default",
-          "query": "-- time = 0,  KO, %KO, level 2\nSELECT (first(\"T\") + last(\"T\") - first(\"T\")) as \"KO\", last(\"T\")/$Total as \"% KO\" FROM (SELECT sum(\"count\") as \"T\" FROM \"$archive\".\"gatling\" WHERE (\"status\" = 'ko') AND (\"simulation\" =~ /^$simulation$/) AND (\"request\" =~ /^$request$/) AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '') AND ((\"group\"='2' AND \"group1\"=~/^$group1$/ AND \"group2\"=~/^$group2$/)) AND $timeFilter GROUP BY \"request\", \"group1\", \"group2\") GROUP BY \"request\", \"group1\", \"group2\"",
-          "rawQuery": true,
-          "refId": "S",
-          "resultFormat": "table",
-          "select": [
-            [
-              {
-                "params": [
-                  "count"
-                ],
-                "type": "field"
-              },
-              {
-                "params": [],
-                "type": "sum"
-              },
-              {
-                "params": [
-                  "KO"
-                ],
-                "type": "alias"
-              }
-            ]
-          ],
-          "tags": [
-            {
-              "key": "status",
-              "operator": "=",
-              "value": "ko"
-            }
-          ]
-        },
-        {
-          "groupBy": [
-            {
-              "params": [
-                "simulation"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "group1"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "group2"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "request"
-              ],
-              "type": "tag"
-            }
-          ],
-          "hide": false,
-          "measurement": "gatling",
-          "orderByTime": "ASC",
-          "policy": "default",
-          "query": "-- time = 0,  KO, %KO, level 1\nSELECT (first(\"T\") + last(\"T\") - first(\"T\")) as \"KO\", last(\"T\")/$Total as \"% KO\" FROM (SELECT sum(\"count\") as \"T\" FROM \"$archive\".\"gatling\" WHERE (\"status\" = 'ko') AND (\"simulation\" =~ /^$simulation$/) AND (\"request\" =~ /^$request$/) AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '') AND ((\"group\"='1' AND \"group1\"=~/^$group1$/)) AND $timeFilter GROUP BY \"request\", \"group1\") GROUP BY \"request\", \"group1\"",
-          "rawQuery": true,
-          "refId": "T",
-          "resultFormat": "table",
-          "select": [
-            [
-              {
-                "params": [
-                  "count"
-                ],
-                "type": "field"
-              },
-              {
-                "params": [],
-                "type": "sum"
-              },
-              {
-                "params": [
-                  "KO"
-                ],
-                "type": "alias"
-              }
-            ]
-          ],
-          "tags": [
-            {
-              "key": "status",
-              "operator": "=",
-              "value": "ko"
-            }
-          ]
-        },
-        {
-          "groupBy": [
-            {
-              "params": [
-                "simulation"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "group1"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "group2"
-              ],
-              "type": "tag"
-            },
-            {
-              "params": [
-                "request"
-              ],
-              "type": "tag"
-            }
-          ],
-          "hide": false,
-          "measurement": "gatling",
-          "orderByTime": "ASC",
-          "policy": "default",
-          "query": "-- time = 0,  \"KO\", \"% KO\", level 0\nSELECT (first(\"X\") + last(\"X\") - first(\"X\")) as \"KO\", last(\"X\")/$Total as \"% KO\" FROM (SELECT sum(\"count\") as \"X\" FROM \"$archive\".\"gatling\" WHERE (\"status\" = 'ko') AND (\"simulation\" =~ /^$simulation$/) AND (\"request\" =~ /^$request$/ OR \"request\" = 'allRequests') AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '') AND (\"group\" = '0' OR \"group\" = '')  AND $timeFilter GROUP BY \"request\") GROUP BY \"request\"",
-          "rawQuery": true,
-          "refId": "E",
-          "resultFormat": "table",
-          "select": [
-            [
-              {
-                "params": [
-                  "count"
-                ],
-                "type": "field"
-              },
-              {
-                "params": [],
-                "type": "sum"
-              },
-              {
-                "params": [
-                  "KO"
-                ],
-                "type": "alias"
-              }
-            ]
-          ],
-          "tags": [
-            {
-              "key": "status",
-              "operator": "=",
-              "value": "ko"
-            }
-          ]
-        },
-        {
-          "groupBy": [
-            {
-              "params": [
-                "$__interval"
-              ],
-              "type": "time"
-            },
-            {
-              "params": [
-                "null"
-              ],
-              "type": "fill"
-            }
-          ],
-          "orderByTime": "ASC",
-          "policy": "default",
-          "query": "-- time = 0,  min, 50%, 75%, 95%, max, mean, std, level 3+\nSELECT\n  (first(\"Min\")+last(\"Min\")-first(\"Min\")) as \"Min\",\n  (first(\"50th pct\")+last(\"50th pct\")-first(\"50th pct\")) as \"50th pct\",\n  (first(\"75th pct\")+last(\"75th pct\")-first(\"75th pct\")) as \"75th pct\",\n  (first(\"95th pct\")+last(\"95th pct\")-first(\"95th pct\")) as \"95th pct\",\n  (first(\"99th pct\")+last(\"99th pct\")-first(\"99th pct\")) as \"99th pct\",\n  (first(\"Max\")+last(\"Max\")-first(\"Max\")) as \"Max\",\n  (first(\"Mean\")+last(\"Mean\")-first(\"Mean\")) as \"Mean\",\n  (first(\"Std dev\")+last(\"Std dev\")-first(\"Std dev\")) as \"Std dev\"\nFROM (\n  SELECT \n    min(\"min\") as \"Min\",\n    percentile(\"percentiles50\", 50) as \"50th pct\",\n    percentile(\"percentiles75\", 75) as \"75th pct\",\n    percentile(\"percentiles95\", 95) as \"95th pct\",\n    percentile(\"percentiles99\", 99) as \"99th pct\",\n    max(\"max\") as \"Max\",\n    mean(\"mean\") as \"Mean\",\n    percentile(\"stdDev\", 95) as \"Std dev\"\n  FROM \n    \"$archive\".\"gatling\" \n  WHERE \n    (\"status\" = 'all') AND (\"simulation\" =~ /^$simulation$/) AND (\"request\" =~ /^$request$/) AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '') AND (\"group\"::integer >= 3 AND \"group1\"=~/^$group1$/ AND \"group2\"=~/^$group2$/ AND \"group3\"=~/^$group3$/) AND $timeFilter GROUP BY \"request\", \"group1\", \"group2\", \"group3\"\n) GROUP BY \"request\", \"group1\", \"group2\", \"group3\"",
+          "datasource": "InfluxDB",
+          "query": "SELECT (first(\"T\") + last(\"T\") - first(\"T\")) as \"Total\" FROM (SELECT sum(\"count\") as \"T\" FROM \"$archive\".\"gatling\" WHERE (\"status\" = 'all') AND (\"simulation\" =~ /^$simulation$/) AND (\"request\" =~ /^$request$/ OR \"request\" = 'allRequests') AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '') AND (\"group\" = '0' OR \"group\" = '')  AND $timeFilter GROUP BY \"request\") GROUP BY \"request\"",
           "rawQuery": true,
           "refId": "A",
           "resultFormat": "table",
-          "select": [
-            [
-              {
-                "params": [
-                  "value"
-                ],
-                "type": "field"
-              },
-              {
-                "params": [],
-                "type": "mean"
-              }
-            ]
-          ],
-          "tags": []
+          "policy": "$archive",
+          "hide": false
         },
         {
-          "groupBy": [
-            {
-              "params": [
-                "$__interval"
-              ],
-              "type": "time"
-            },
-            {
-              "params": [
-                "null"
-              ],
-              "type": "fill"
-            }
-          ],
-          "orderByTime": "ASC",
-          "policy": "default",
-          "query": "-- time = 0,  min, 50%, 75%, 95%, max, mean, std, level 2\nSELECT\n  (first(\"Min\")+last(\"Min\")-first(\"Min\")) as \"Min\",\n  (first(\"50th pct\")+last(\"50th pct\")-first(\"50th pct\")) as \"50th pct\",\n  (first(\"75th pct\")+last(\"75th pct\")-first(\"75th pct\")) as \"75th pct\",\n  (first(\"95th pct\")+last(\"95th pct\")-first(\"95th pct\")) as \"95th pct\",\n  (first(\"99th pct\")+last(\"99th pct\")-first(\"99th pct\")) as \"99th pct\",\n  (first(\"Max\")+last(\"Max\")-first(\"Max\")) as \"Max\",\n  (first(\"Mean\")+last(\"Mean\")-first(\"Mean\")) as \"Mean\",\n  (first(\"Std dev\")+last(\"Std dev\")-first(\"Std dev\")) as \"Std dev\"\nFROM (\n  SELECT \n    min(\"min\") as \"Min\",\n    percentile(\"percentiles50\", 50) as \"50th pct\",\n    percentile(\"percentiles75\", 75) as \"75th pct\",\n    percentile(\"percentiles95\", 95) as \"95th pct\",\n    percentile(\"percentiles99\", 99) as \"99th pct\",\n    max(\"max\") as \"Max\",\n    mean(\"mean\") as \"Mean\",\n    percentile(\"stdDev\", 95) as \"Std dev\"\n  FROM \n    \"$archive\".\"gatling\" \n  WHERE \n    (\"status\" = 'all') AND (\"simulation\" =~ /^$simulation$/) AND (\"request\" =~ /^$request$/) AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '') AND ((\"group\"='2' AND \"group1\"=~/^$group1$/ AND \"group2\"=~/^$group2$/)) AND $timeFilter GROUP BY \"request\", \"group1\", \"group2\"\n) GROUP BY \"request\", \"group1\", \"group2\"",
+          "datasource": "InfluxDB",
+          "query": "SELECT (first(\"T\") + last(\"T\") - first(\"T\")) as \"OK\" FROM (SELECT sum(\"count\") as \"T\" FROM \"$archive\".\"gatling\" WHERE (\"status\" = 'ok') AND (\"simulation\" =~ /^$simulation$/) AND (\"request\" =~ /^$request$/ OR \"request\" = 'allRequests') AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '') AND (\"group\" = '0' OR \"group\" = '')  AND $timeFilter GROUP BY \"request\") GROUP BY \"request\"",
           "rawQuery": true,
           "refId": "B",
           "resultFormat": "table",
-          "select": [
-            [
-              {
-                "params": [
-                  "value"
-                ],
-                "type": "field"
-              },
-              {
-                "params": [],
-                "type": "mean"
-              }
-            ]
-          ],
-          "tags": []
+          "policy": "$archive",
+          "hide": false
         },
         {
-          "groupBy": [
-            {
-              "params": [
-                "$__interval"
-              ],
-              "type": "time"
-            },
-            {
-              "params": [
-                "null"
-              ],
-              "type": "fill"
-            }
-          ],
-          "orderByTime": "ASC",
-          "policy": "default",
-          "query": "-- time = 0, min, 50%, 75%, 95%, max, mean, std, level 1\nSELECT \n  (first(\"Min\")+last(\"Min\")-first(\"Min\")) as \"Min\",\n  (first(\"50th pct\")+last(\"50th pct\")-first(\"50th pct\")) as \"50th pct\",\n  (first(\"75th pct\")+last(\"75th pct\")-first(\"75th pct\")) as \"75th pct\",\n  (first(\"95th pct\")+last(\"95th pct\")-first(\"95th pct\")) as \"95th pct\",\n  (first(\"99th pct\")+last(\"99th pct\")-first(\"99th pct\")) as \"99th pct\",\n  (first(\"Max\")+last(\"Max\")-first(\"Max\")) as \"Max\",\n  (first(\"Mean\")+last(\"Mean\")-first(\"Mean\")) as \"Mean\",\n  (first(\"Std dev\")+last(\"Std dev\")-first(\"Std dev\")) as \"Std dev\"\nFROM (\n  SELECT \n    min(\"min\") as \"Min\",\n    percentile(\"percentiles50\", 50) as \"50th pct\",\n    percentile(\"percentiles75\", 75) as \"75th pct\",\n    percentile(\"percentiles95\", 95) as \"95th pct\",\n    percentile(\"percentiles99\", 99) as \"99th pct\",\n    max(\"max\") as \"Max\",\n    mean(\"mean\") as \"Mean\",\n    percentile(\"stdDev\", 95) as \"Std dev\"\n  FROM \n    \"$archive\".\"gatling\" \n  WHERE \n    (\"status\" = 'all') AND (\"simulation\" =~ /^$simulation$/) AND (\"request\" =~ /^$request$/) AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '') AND ((\"group\"='1' AND \"group1\"=~/^$group1$/)) AND $timeFilter GROUP BY \"request\", \"group1\"\n) GROUP BY \"request\", \"group1\"",
+          "datasource": "InfluxDB",
+          "query": "SELECT (first(\"X\") + last(\"X\") - first(\"X\")) as \"KO\" FROM (SELECT sum(\"count\") as \"X\" FROM \"$archive\".\"gatling\" WHERE (\"status\" = 'ko') AND (\"simulation\" =~ /^$simulation$/) AND (\"request\" =~ /^$request$/ OR \"request\" = 'allRequests') AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '') AND (\"group\" = '0' OR \"group\" = '')  AND $timeFilter GROUP BY \"request\") GROUP BY \"request\"",
           "rawQuery": true,
           "refId": "C",
           "resultFormat": "table",
-          "select": [
-            [
-              {
-                "params": [
-                  "value"
-                ],
-                "type": "field"
-              },
-              {
-                "params": [],
-                "type": "mean"
-              }
-            ]
-          ],
-          "tags": []
-        },
-        {
-          "groupBy": [
-            {
-              "params": [
-                "$__interval"
-              ],
-              "type": "time"
-            },
-            {
-              "params": [
-                "null"
-              ],
-              "type": "fill"
-            }
-          ],
-          "orderByTime": "ASC",
-          "policy": "default",
-          "query": "-- time = 0,  min, 50%, 75%, 95%, max, mean, std, level 0\nSELECT \n  (first(\"Min\")+last(\"Min\")-first(\"Min\")) as \"Min\",\n  (first(\"50th pct\")+last(\"50th pct\")-first(\"50th pct\")) as \"50th pct\",\n  (first(\"75th pct\")+last(\"75th pct\")-first(\"75th pct\")) as \"75th pct\",\n  (first(\"95th pct\")+last(\"95th pct\")-first(\"95th pct\")) as \"95th pct\",\n  (first(\"99th pct\")+last(\"99th pct\")-first(\"99th pct\")) as \"99th pct\",\n  (first(\"Max\")+last(\"Max\")-first(\"Max\")) as \"Max\",\n  (first(\"Mean\")+last(\"Mean\")-first(\"Mean\")) as \"Mean\",\n  (first(\"Std dev\")+last(\"Std dev\")-first(\"Std dev\")) as \"Std dev\"\nFROM (\n  SELECT \n    min(\"min\") as \"Min\",\n    percentile(\"percentiles50\", 50) as \"50th pct\",\n    percentile(\"percentiles75\", 75) as \"75th pct\",\n    percentile(\"percentiles95\", 95) as \"95th pct\",\n    percentile(\"percentiles99\", 99) as \"99th pct\",\n    max(\"max\") as \"Max\",\n    mean(\"mean\") as \"Mean\",\n    percentile(\"stdDev\", 95) as \"Std dev\"\n  FROM \n    \"$archive\".\"gatling\" \n  WHERE \n    (\"status\" = 'all') AND (\"simulation\" =~ /^$simulation$/) AND (\"request\" =~ /^$request$/ OR \"request\" = 'allRequests') AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '') AND (\"group\" = '0' OR \"group\" = '')  AND $timeFilter GROUP BY \"request\"\n) GROUP BY \"request\"",
-          "rawQuery": true,
-          "refId": "G",
-          "resultFormat": "table",
-          "select": [
-            [
-              {
-                "params": [
-                  "value"
-                ],
-                "type": "field"
-              },
-              {
-                "params": [],
-                "type": "mean"
-              }
-            ]
-          ],
-          "tags": []
+          "policy": "$archive",
+          "hide": false
         }
       ],
-      "title": "STATISTICS",
-      "transform": "table",
-      "type": "table-old"
+      "title": "Executions",
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "request",
+            "mode": "outer"
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "% KO",
+            "binary": {
+              "left": "KO",
+              "operator": "/",
+              "right": "Total"
+            },
+            "mode": "binary",
+            "reduce": {
+              "reducer": "sum"
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Time 1": true,
+              "Time 2": true,
+              "Time 3": true
+            },
+            "indexByName": {
+              "request": 0,
+              "Total": 1,
+              "OK": 2,
+              "KO": 3,
+              "% KO": 4
+            },
+            "renameByName": {
+              "request": "Requests"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "InfluxDB",
+      "description": "Min / percentiles / Mean / Std Dev by request",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "ms"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Requests"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 160
+              },
+              {
+                "id": "unit",
+                "value": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 24,
+        "x": 0,
+        "y": 37
+      },
+      "id": 1539,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "pluginVersion": "10.0.0",
+      "targets": [
+        {
+          "datasource": "InfluxDB",
+          "query": "-- time = 0,  min, 50%, 75%, 95%, max, mean, std, level 0\nSELECT \n  (first(\"Min\")+last(\"Min\")-first(\"Min\")) as \"Min\",\n  (first(\"50th pct\")+last(\"50th pct\")-first(\"50th pct\")) as \"50th pct\",\n  (first(\"75th pct\")+last(\"75th pct\")-first(\"75th pct\")) as \"75th pct\",\n  (first(\"95th pct\")+last(\"95th pct\")-first(\"95th pct\")) as \"95th pct\",\n  (first(\"99th pct\")+last(\"99th pct\")-first(\"99th pct\")) as \"99th pct\",\n  (first(\"Max\")+last(\"Max\")-first(\"Max\")) as \"Max\",\n  (first(\"Mean\")+last(\"Mean\")-first(\"Mean\")) as \"Mean\",\n  (first(\"Std dev\")+last(\"Std dev\")-first(\"Std dev\")) as \"Std dev\"\nFROM (\n  SELECT \n    min(\"min\") as \"Min\",\n    percentile(\"percentiles50\", 50) as \"50th pct\",\n    percentile(\"percentiles75\", 75) as \"75th pct\",\n    percentile(\"percentiles95\", 95) as \"95th pct\",\n    percentile(\"percentiles99\", 99) as \"99th pct\",\n    max(\"max\") as \"Max\",\n    mean(\"mean\") as \"Mean\",\n    percentile(\"stdDev\", 95) as \"Std dev\"\n  FROM \n    \"$archive\".\"gatling\" \n  WHERE \n    (\"status\" = 'all') AND (\"simulation\" =~ /^$simulation$/) AND (\"request\" =~ /^$request$/ OR \"request\" = 'allRequests') AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '') AND (\"group\" = '0' OR \"group\" = '')  AND $timeFilter GROUP BY \"request\"\n) GROUP BY \"request\"",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "table",
+          "policy": "$archive",
+          "hide": false
+        }
+      ],
+      "title": "Response Time (ms)",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "request": "Requests"
+            }
+          }
+        }
+      ],
+      "type": "table"
     },
     {
       "content": "<div style=\"font-weight: bold; padding: 0; margin: 0; right: 0; padding: 7px 0px; margin: 5px 5px 0 5px; font-size: 18px;\"><span style=\"color: #D1D1CE;\">&gt; </span> <span style=\"color: #e37400;\">Global Information</span> : Active Users</div>\n",
@@ -1953,7 +1038,7 @@
         "h": 2,
         "w": 24,
         "x": 0,
-        "y": 24
+        "y": 49
       },
       "id": 74,
       "mode": "html",
@@ -1982,7 +1067,7 @@
         "h": 11,
         "w": 24,
         "x": 0,
-        "y": 26
+        "y": 51
       },
       "hiddenSeries": false,
       "id": 12,
@@ -2338,7 +1423,7 @@
         "h": 11,
         "w": 24,
         "x": 0,
-        "y": 37
+        "y": 62
       },
       "hiddenSeries": false,
       "id": 2,
@@ -2718,7 +1803,7 @@
         "h": 2,
         "w": 24,
         "x": 0,
-        "y": 48
+        "y": 73
       },
       "id": 75,
       "mode": "html",
@@ -2749,7 +1834,7 @@
         "h": 11,
         "w": 24,
         "x": 0,
-        "y": 50
+        "y": 75
       },
       "hiddenSeries": false,
       "id": 1,
@@ -3003,7 +2088,7 @@
         "h": 2,
         "w": 24,
         "x": 0,
-        "y": 61
+        "y": 86
       },
       "id": 76,
       "mode": "html",
@@ -3034,7 +2119,7 @@
         "h": 11,
         "w": 24,
         "x": 0,
-        "y": 63
+        "y": 88
       },
       "hiddenSeries": false,
       "id": 26,
@@ -3293,7 +2378,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 74
+        "y": 99
       },
       "id": 73,
       "panels": [],
@@ -3313,7 +2398,7 @@
         "h": 4,
         "w": 24,
         "x": 0,
-        "y": 75
+        "y": 100
       },
       "id": 66,
       "mode": "html",
@@ -3341,7 +2426,7 @@
         "h": 18,
         "w": 24,
         "x": 0,
-        "y": 79
+        "y": 104
       },
       "hiddenSeries": false,
       "id": 14,
@@ -4196,7 +3281,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 110
+        "y": 135
       },
       "id": 79,
       "panels": [],
@@ -4218,7 +3303,7 @@
         "h": 3,
         "w": 24,
         "x": 0,
-        "y": 111
+        "y": 136
       },
       "id": 77,
       "mode": "html",
@@ -4245,9 +3330,9 @@
       "fillGradient": 0,
       "gridPos": {
         "h": 10,
-        "w": 6,
+        "w": 12,
         "x": 0,
-        "y": 114
+        "y": 139
       },
       "hiddenSeries": false,
       "id": 889,
@@ -4550,9 +3635,9 @@
       "format": "short",
       "gridPos": {
         "h": 10,
-        "w": 2,
-        "x": 6,
-        "y": 114
+        "w": 12,
+        "x": 12,
+        "y": 139
       },
       "id": 943,
       "interval": null,
@@ -4793,9 +3878,9 @@
       },
       "gridPos": {
         "h": 1,
-        "w": 16,
-        "x": 8,
-        "y": 114
+        "w": 24,
+        "x": 0,
+        "y": 149
       },
       "id": 1160,
       "mode": "markdown",
@@ -4806,489 +3891,325 @@
       "type": "text"
     },
     {
-      "columns": [],
       "datasource": "InfluxDB",
+      "description": "Total / OK / KO / %KO / Mean cnt/s for selected request",
       "fieldConfig": {
         "defaults": {
-          "custom": {}
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "OK"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "gradient",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "rgba(160, 178, 40, 0.6)",
+                      "value": null
+                    },
+                    {
+                      "color": "rgb(160, 178, 40)",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "KO"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "gradient",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "rgba(226, 77, 66, 0.6)",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "% KO"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "gradient",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "#EAB839",
+                      "value": 0.05
+                    },
+                    {
+                      "color": "red",
+                      "value": 0.1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Mean cnt/s"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 2
+              }
+            ]
+          }
+        ]
       },
-      "fontSize": "100%",
       "gridPos": {
-        "h": 5,
-        "w": 4,
-        "x": 8,
-        "y": 115
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 150
       },
       "id": 993,
-      "links": [],
-      "pageSize": null,
-      "showHeader": true,
-      "sort": {
-        "col": 2,
-        "desc": false
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
       },
-      "styles": [
-        {
-          "$$hashKey": "object:1970",
-          "alias": "Time",
-          "align": "auto",
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "pattern": "Time",
-          "type": "hidden"
-        },
-        {
-          "$$hashKey": "object:1971",
-          "alias": " ",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [
-            "rgba(245, 54, 54, 0)",
-            "rgba(0, 0, 0, 0.4)",
-            "rgba(0, 0, 0, 0)"
-          ],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 0,
-          "mappingType": 1,
-          "pattern": "Total",
-          "thresholds": [
-            "-1",
-            "1"
-          ],
-          "type": "number",
-          "unit": "none"
-        },
-        {
-          "$$hashKey": "object:1972",
-          "alias": " ",
-          "align": "auto",
-          "colorMode": "cell",
-          "colors": [
-            "rgba(33, 33, 36, 0.4)",
-            "rgb(160, 178, 40)",
-            "rgb(226, 77, 66)"
-          ],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 0,
-          "link": false,
-          "mappingType": 1,
-          "pattern": "StatusCode",
-          "preserveFormat": true,
-          "sanitize": true,
-          "thresholds": [
-            "15",
-            "25"
-          ],
-          "type": "string",
-          "unit": "none",
-          "valueMaps": [
-            {
-              "$$hashKey": "object:2028",
-              "text": "<b>Total</b>",
-              "value": "10"
-            },
-            {
-              "$$hashKey": "object:2029",
-              "text": "<b>OK</b>",
-              "value": "20"
-            },
-            {
-              "$$hashKey": "object:2030",
-              "text": "<b>KO</b>",
-              "value": "30"
-            }
-          ]
-        },
-        {
-          "$$hashKey": "object:1973",
-          "alias": "",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [
-            "rgba(245, 54, 54, 0)",
-            "rgba(0, 0, 0, 0.4)",
-            "rgba(0, 0, 0, 0)"
-          ],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
-          "mappingType": 1,
-          "pattern": "Mean cnt/s",
-          "thresholds": [
-            "-1",
-            "1"
-          ],
-          "type": "number",
-          "unit": "none"
-        },
-        {
-          "$$hashKey": "object:1974",
-          "alias": "",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [
-            "rgba(245, 54, 54, 0.9)",
-            "rgba(237, 129, 40, 0.89)",
-            "rgba(50, 172, 45, 0.97)"
-          ],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
-          "mappingType": 1,
-          "pattern": "status",
-          "thresholds": [],
-          "type": "hidden",
-          "unit": "short"
-        },
-        {
-          "$$hashKey": "object:1975",
-          "alias": "",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [
-            "rgba(245, 54, 54, 0.9)",
-            "rgba(237, 129, 40, 0.89)",
-            "rgb(0, 0, 0)"
-          ],
-          "decimals": 0,
-          "pattern": "/.*/",
-          "thresholds": [
-            "-2",
-            "-1"
-          ],
-          "type": "number",
-          "unit": "none"
-        }
-      ],
+      "pluginVersion": "10.0.0",
       "targets": [
         {
-          "groupBy": [
-            {
-              "params": [
-                "$__interval"
-              ],
-              "type": "time"
-            },
-            {
-              "params": [
-                "null"
-              ],
-              "type": "fill"
-            }
-          ],
-          "hide": false,
-          "orderByTime": "ASC",
-          "policy": "default",
-          "query": "-- Total, OK, KO\nSELECT \"StatusCode\" FROM\n(SELECT X+10 as \"StatusCode\"  FROM(SELECT last(\"zero\")+first(\"zero\")-last(\"zero\") as \"X\" FROM(SELECT last(\"count\")-last(\"count\") as \"zero\" FROM \"$archive\".\"gatling\" where \"status\"='all' GROUP BY \"status\") GROUP BY \"status\")),\n(SELECT X+20 as \"StatusCode\"  FROM(SELECT last(\"zero\")+first(\"zero\")-last(\"zero\") as \"X\" FROM(SELECT last(\"count\")-last(\"count\") as \"zero\" FROM \"$archive\".\"gatling\" where \"status\"='ok' GROUP BY \"status\") GROUP BY \"status\")),\n(SELECT X+30 as \"StatusCode\"  FROM(SELECT last(\"zero\")+first(\"zero\")-last(\"zero\") as \"X\" FROM(SELECT last(\"count\")-last(\"count\") as \"zero\" FROM \"$archive\".\"gatling\" where \"status\"='ko' GROUP BY \"status\") GROUP BY \"status\")) \nGROUP BY \"status\"",
+          "datasource": "InfluxDB",
+          "query": "SELECT (first(\"T\") + last(\"T\") - first(\"T\")) AS \"Total\" FROM (SELECT sum(\"count\") AS \"T\" FROM \"$archive\".\"gatling\" WHERE (\"request\" =~ /^$request$/ AND \"simulation\" =~ /^$simulation$/ AND (\"group\" = '0' OR \"group\" = '' OR (\"group\" = '1' AND \"group1\" =~ /^$group1$/) OR (\"group\" = '2' AND \"group1\" =~ /^$group1$/ AND \"group2\" =~ /^$group2$/) OR (\"group\"!='' AND \"group\"!='0' AND \"group\"!='1' AND \"group\"!='2' AND \"group1\" =~ /^$group1$/ AND \"group2\" =~ /^$group2$/ AND \"group3\" =~ /^$group3$/)) AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '')) AND \"status\" = 'all' AND $timeFilter)",
           "rawQuery": true,
-          "refId": "H",
+          "refId": "A",
           "resultFormat": "table",
-          "select": [
-            [
-              {
-                "params": [
-                  "value"
-                ],
-                "type": "field"
-              },
-              {
-                "params": [],
-                "type": "mean"
-              }
-            ]
-          ],
-          "tags": []
+          "policy": "$archive",
+          "hide": false
         },
         {
-          "alias": "$tag_request",
-          "groupBy": [
-            {
-              "params": [
-                "$__interval"
-              ],
-              "type": "time"
-            },
-            {
-              "params": [
-                "null"
-              ],
-              "type": "fill"
-            }
-          ],
-          "hide": false,
-          "orderByTime": "ASC",
-          "policy": "default",
-          "query": "SELECT \"Total\", \"Total\"/$testDuration as \"Mean cnt/s\"\nFROM (\n  SELECT last(\"X\")+first(\"X\")-last(\"X\") as \"Total\"\n  FROM (\n    SELECT sum(\"count\") as \"X\"\n    FROM \"$archive\".\"gatling\"\n    WHERE (\"request\" =~ /^$request$/ AND \"simulation\" =~ /^$simulation$/ AND (\"group\" = '0' OR \"group\" = '' OR (\"group\" = '1' AND \"group1\" =~ /^$group1$/) OR (\"group\" = '2' AND \"group1\" =~ /^$group1$/ AND \"group2\" =~ /^$group2$/) OR (\"group\"!='' AND \"group\"!='0'  AND \"group\"!='1' AND \"group\"!='2' AND \"group1\" =~ /^$group1$/ AND \"group2\" =~ /^$group2$/ AND \"group3\" =~ /^$group3$/)) AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '')) AND $timeFilter GROUP BY \"status\" fill(null)\n  ) GROUP BY \"status\"\n) GROUP BY \"status\"",
+          "datasource": "InfluxDB",
+          "query": "SELECT (first(\"T\") + last(\"T\") - first(\"T\")) AS \"OK\" FROM (SELECT sum(\"count\") AS \"T\" FROM \"$archive\".\"gatling\" WHERE (\"request\" =~ /^$request$/ AND \"simulation\" =~ /^$simulation$/ AND (\"group\" = '0' OR \"group\" = '' OR (\"group\" = '1' AND \"group1\" =~ /^$group1$/) OR (\"group\" = '2' AND \"group1\" =~ /^$group1$/ AND \"group2\" =~ /^$group2$/) OR (\"group\"!='' AND \"group\"!='0' AND \"group\"!='1' AND \"group\"!='2' AND \"group1\" =~ /^$group1$/ AND \"group2\" =~ /^$group2$/ AND \"group3\" =~ /^$group3$/)) AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '')) AND \"status\" = 'ok' AND $timeFilter)",
           "rawQuery": true,
-          "refId": "I",
+          "refId": "B",
           "resultFormat": "table",
-          "select": [
-            [
-              {
-                "params": [
-                  "value"
-                ],
-                "type": "field"
-              },
-              {
-                "params": [],
-                "type": "mean"
-              }
-            ]
-          ],
-          "tags": []
+          "policy": "$archive",
+          "hide": false
+        },
+        {
+          "datasource": "InfluxDB",
+          "query": "SELECT (first(\"T\") + last(\"T\") - first(\"T\")) AS \"KO\" FROM (SELECT sum(\"count\") AS \"T\" FROM \"$archive\".\"gatling\" WHERE (\"request\" =~ /^$request$/ AND \"simulation\" =~ /^$simulation$/ AND (\"group\" = '0' OR \"group\" = '' OR (\"group\" = '1' AND \"group1\" =~ /^$group1$/) OR (\"group\" = '2' AND \"group1\" =~ /^$group1$/ AND \"group2\" =~ /^$group2$/) OR (\"group\"!='' AND \"group\"!='0' AND \"group\"!='1' AND \"group\"!='2' AND \"group1\" =~ /^$group1$/ AND \"group2\" =~ /^$group2$/ AND \"group3\" =~ /^$group3$/)) AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '')) AND \"status\" = 'ko' AND $timeFilter)",
+          "rawQuery": true,
+          "refId": "C",
+          "resultFormat": "table",
+          "policy": "$archive",
+          "hide": false
+        },
+        {
+          "datasource": "InfluxDB",
+          "query": "SELECT \"Total\" / $testDuration AS \"Mean cnt/s\" FROM (SELECT (first(\"T\") + last(\"T\") - first(\"T\")) AS \"Total\" FROM (SELECT sum(\"count\") AS \"T\" FROM \"$archive\".\"gatling\" WHERE (\"request\" =~ /^$request$/ AND \"simulation\" =~ /^$simulation$/ AND (\"group\" = '0' OR \"group\" = '' OR (\"group\" = '1' AND \"group1\" =~ /^$group1$/) OR (\"group\" = '2' AND \"group1\" =~ /^$group1$/ AND \"group2\" =~ /^$group2$/) OR (\"group\"!='' AND \"group\"!='0' AND \"group\"!='1' AND \"group\"!='2' AND \"group1\" =~ /^$group1$/ AND \"group2\" =~ /^$group2$/ AND \"group3\" =~ /^$group3$/)) AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '')) AND \"status\" = 'all' AND $timeFilter))",
+          "rawQuery": true,
+          "refId": "D",
+          "resultFormat": "table",
+          "policy": "$archive",
+          "hide": false
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Executions",
-      "transform": "table",
-      "type": "table-old"
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "reduce",
+          "options": {
+            "includeTimeField": false,
+            "mode": "reduceFields",
+            "reducers": [
+              "lastNotNull"
+            ]
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "% KO",
+            "binary": {
+              "left": "KO",
+              "operator": "/",
+              "right": "Total"
+            },
+            "mode": "binary",
+            "reduce": {
+              "reducer": "sum"
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "Total": 0,
+              "OK": 1,
+              "KO": 2,
+              "% KO": 3,
+              "Mean cnt/s": 4
+            }
+          }
+        }
+      ],
+      "type": "table"
     },
     {
-      "columns": [],
       "datasource": "InfluxDB",
+      "description": "Response time percentiles for selected request",
       "fieldConfig": {
         "defaults": {
-          "custom": {}
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "ms"
         },
         "overrides": []
       },
-      "fontSize": "100%",
       "gridPos": {
-        "h": 5,
-        "w": 12,
-        "x": 12,
-        "y": 115
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 158
       },
       "id": 1038,
-      "links": [],
-      "pageSize": null,
-      "showHeader": true,
-      "sort": {
-        "col": 2,
-        "desc": false
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
       },
-      "styles": [
-        {
-          "$$hashKey": "object:2124",
-          "alias": "Time",
-          "align": "auto",
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "pattern": "Time",
-          "type": "hidden"
-        },
-        {
-          "$$hashKey": "object:2125",
-          "alias": " ",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [
-            "rgba(245, 54, 54, 0.9)",
-            "rgba(237, 129, 40, 0.89)",
-            "rgba(50, 172, 45, 0.97)"
-          ],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
-          "mappingType": 1,
-          "pattern": "status",
-          "thresholds": [],
-          "type": "hidden",
-          "unit": "short",
-          "valueMaps": [
-            {
-              "text": "OK",
-              "value": "ok"
-            },
-            {
-              "text": "KO",
-              "value": "ko"
-            },
-            {
-              "text": "Total",
-              "value": "all"
-            }
-          ]
-        },
-        {
-          "$$hashKey": "object:2126",
-          "alias": " ",
-          "align": "auto",
-          "colorMode": "cell",
-          "colors": [
-            "rgba(33, 33, 36, 0.4)",
-            "rgb(160, 178, 40)",
-            "rgb(226, 77, 66)"
-          ],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 0,
-          "link": false,
-          "mappingType": 1,
-          "pattern": "StatusCode",
-          "preserveFormat": true,
-          "sanitize": true,
-          "thresholds": [
-            "15",
-            "25"
-          ],
-          "type": "string",
-          "unit": "none",
-          "valueMaps": [
-            {
-              "$$hashKey": "object:2168",
-              "text": "<b>Total</b>",
-              "value": "10"
-            },
-            {
-              "$$hashKey": "object:2169",
-              "text": "<b>OK</b>",
-              "value": "20"
-            },
-            {
-              "$$hashKey": "object:2170",
-              "text": "<b>KO</b>",
-              "value": "30"
-            }
-          ]
-        },
-        {
-          "$$hashKey": "object:2127",
-          "alias": "",
-          "align": "auto",
-          "colorMode": "value",
-          "colors": [
-            "rgba(100, 100, 100, 0.5)",
-            "rgba(100, 100, 100, 0.5)",
-            "rgba(100, 100, 100, 0.5)"
-          ],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 0,
-          "mappingType": 1,
-          "pattern": "Std dev",
-          "thresholds": [
-            "0",
-            "1"
-          ],
-          "type": "string",
-          "unit": "short",
-          "valueMaps": [
-            {
-              "$$hashKey": "object:2194",
-              "text": "-",
-              "value": "-10"
-            }
-          ]
-        },
-        {
-          "$$hashKey": "object:2128",
-          "alias": "",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [
-            "rgba(0, 0, 0, 0.4)",
-            "rgba(255, 255, 255, 0)",
-            "rgba(255, 255, 255, 0)"
-          ],
-          "decimals": 0,
-          "mappingType": 1,
-          "pattern": "/.*/",
-          "thresholds": [
-            "-9",
-            "0"
-          ],
-          "type": "string",
-          "unit": "none",
-          "valueMaps": [
-            {
-              "$$hashKey": "object:2212",
-              "text": "-",
-              "value": "-10"
-            }
-          ]
-        }
-      ],
+      "pluginVersion": "10.0.0",
       "targets": [
         {
-          "groupBy": [
-            {
-              "params": [
-                "$__interval"
-              ],
-              "type": "time"
-            },
-            {
-              "params": [
-                "null"
-              ],
-              "type": "fill"
-            }
-          ],
-          "orderByTime": "ASC",
-          "policy": "default",
-          "query": "-- Total, OK, KO\nSELECT \"StatusCode\" FROM\n(SELECT X+10 as \"StatusCode\"  FROM(SELECT last(\"zero\")+first(\"zero\")-last(\"zero\") as \"X\" FROM(SELECT last(\"count\")-last(\"count\") as \"zero\" FROM \"$archive\".\"gatling\" where \"status\"='all' GROUP BY \"status\") GROUP BY \"status\")),\n(SELECT X+20 as \"StatusCode\"  FROM(SELECT last(\"zero\")+first(\"zero\")-last(\"zero\") as \"X\" FROM(SELECT last(\"count\")-last(\"count\") as \"zero\" FROM \"$archive\".\"gatling\" where \"status\"='ok' GROUP BY \"status\") GROUP BY \"status\")),\n(SELECT X+30 as \"StatusCode\"  FROM(SELECT last(\"zero\")+first(\"zero\")-last(\"zero\") as \"X\" FROM(SELECT last(\"count\")-last(\"count\") as \"zero\" FROM \"$archive\".\"gatling\" where \"status\"='ko' GROUP BY \"status\") GROUP BY \"status\"))\nGROUP BY \"status\"",
+          "datasource": "InfluxDB",
+          "query": "SELECT\n  last(\"Min\")+first(\"Min\")-last(\"Min\") AS \"Min\",\n  last(\"50th pct\")+first(\"50th pct\")-last(\"50th pct\") AS \"50th pct\",\n  last(\"75th pct\")+first(\"75th pct\")-last(\"75th pct\") AS \"75th pct\",\n  last(\"95th pct\")+first(\"95th pct\")-last(\"95th pct\") AS \"95th pct\",\n  last(\"99th pct\")+first(\"99th pct\")-last(\"99th pct\") AS \"99th pct\",\n  last(\"Max\")+first(\"Max\")-last(\"Max\") AS \"Max\",\n  last(\"Mean\")+first(\"Mean\")-last(\"Mean\") AS \"Mean\",\n  last(\"Std dev\")+first(\"Std dev\")-last(\"Std dev\") AS \"Std dev\"\nFROM (\n  SELECT\n    min(\"min\") AS \"Min\",\n    percentile(\"percentiles50\", 50) AS \"50th pct\",\n    percentile(\"percentiles75\", 75) AS \"75th pct\",\n    percentile(\"percentiles95\", 95) AS \"95th pct\",\n    percentile(\"percentiles99\", 99) AS \"99th pct\",\n    max(\"max\") AS \"Max\",\n    ceil(mean(\"mean\")) AS \"Mean\",\n    percentile(\"stdDev\", 95) AS \"Std dev\"\n  FROM \"$archive\".\"gatling\"\n  WHERE (\"request\" =~ /^$request$/ AND \"simulation\" =~ /^$simulation$/ AND (\"group\" = '0' OR \"group\" = '' OR (\"group\" = '1' AND \"group1\" =~ /^$group1$/) OR (\"group\" = '2' AND \"group1\" =~ /^$group1$/ AND \"group2\" =~ /^$group2$/) OR (\"group\"!='' AND \"group\"!='0' AND \"group\"!='1' AND \"group\"!='2' AND \"group1\" =~ /^$group1$/ AND \"group2\" =~ /^$group2$/ AND \"group3\" =~ /^$group3$/)) AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '')) AND \"status\" = 'ok' AND $timeFilter\n)",
           "rawQuery": true,
-          "refId": "H",
+          "refId": "A",
           "resultFormat": "table",
-          "select": [
-            [
-              {
-                "params": [
-                  "value"
-                ],
-                "type": "field"
-              },
-              {
-                "params": [],
-                "type": "mean"
-              }
-            ]
-          ],
-          "tags": []
-        },
-        {
-          "alias": "$tag_request",
-          "groupBy": [
-            {
-              "params": [
-                "$__interval"
-              ],
-              "type": "time"
-            },
-            {
-              "params": [
-                "null"
-              ],
-              "type": "fill"
-            }
-          ],
-          "hide": false,
-          "orderByTime": "ASC",
-          "policy": "default",
-          "query": "SELECT \n  last(\"Min\")+first(\"Min\")-last(\"Min\") as \"Min\",\n  last(\"50th pct\")+first(\"50th pct\")-last(\"50th pct\") as \"50th pct\",\n  last(\"75th pct\")+first(\"75th pct\")-last(\"75th pct\") as \"75th pct\",\n  last(\"95th pct\")+first(\"95th pct\")-last(\"95th pct\") as \"95th pct\",\n  last(\"99th pct\")+first(\"99th pct\")-last(\"99th pct\") as \"99th pct\",\n  last(\"Max\")+first(\"Max\")-last(\"Max\") as \"Max\",\n  last(\"Mean\")+first(\"Mean\")-last(\"Mean\") as \"Mean\",\n  last(\"Std dev\")+first(\"Std dev\")-last(\"Std dev\") as \"Std dev\"\nFROM (\nSELECT min(\"min\") as \"Min\", percentile(\"percentiles50\", 50) as \"50th pct\", percentile(\"percentiles75\", 75) as \"75th pct\", percentile(\"percentiles95\", 95) as \"95th pct\", percentile(\"percentiles99\", 99) as \"99th pct\", max(\"max\") as \"Max\", ceil(mean(\"mean\")) as \"Mean\", percentile(\"stdDev\", 95) as \"Std dev\"\nFROM \"$archive\".\"gatling\"\nWHERE (\"request\" =~ /^$request$/ AND \"simulation\" =~ /^$simulation$/ AND (\"group\" = '0' OR \"group\" = '' OR (\"group\" = '1' AND \"group1\" =~ /^$group1$/) OR (\"group\" = '2' AND \"group1\" =~ /^$group1$/ AND \"group2\" =~ /^$group2$/) OR (\"group\"!='' AND \"group\"!='1' AND \"group\"!='2' AND \"group1\" =~ /^$group1$/ AND \"group2\" =~ /^$group2$/ AND \"group3\" =~ /^$group3$/)) AND (\"run\" =~ /^$run$/ OR \"run\" = '') AND (\"host\" =~ /^$host$/ OR \"host\" = '')) AND $timeFilter GROUP BY \"status\" fill(null)\n), \n(SELECT \"X\" as \"Min\", \"X\" as \"50th pct\", \"X\" as \"75th pct\", \"X\" as \"95th pct\", \"X\" as \"99th pct\", \"X\" as \"Max\", \"X\" as \"Mean\", \"X\" as \"Std dev\"\nFROM ( \nSELECT last(\"count\")-last(\"count\")-10 as \"X\" FROM \"$archive\".\"gatling\" GROUP BY \"status\"\n) GROUP BY \"status\"\n)\nGROUP BY \"status\"",
-          "rawQuery": true,
-          "refId": "I",
-          "resultFormat": "table",
-          "select": [
-            [
-              {
-                "params": [
-                  "value"
-                ],
-                "type": "field"
-              },
-              {
-                "params": [],
-                "type": "mean"
-              }
-            ]
-          ],
-          "tags": []
+          "policy": "$archive",
+          "hide": false
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Response Time (ms)",
-      "transform": "table",
-      "type": "table-old"
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            }
+          }
+        }
+      ],
+      "type": "table"
     },
     {
       "content": "<div style=\"font-weight: bold; padding: 0; margin: 0; right: 0; padding: 7px 0px; margin: 5px 5px 0 5px; font-size: 18px;\"><span style=\"color: #D1D1CE;\">&gt; </span> <span style=\"color: #e37400;\">$request</span> : Response Time</div>\n\n",
@@ -5303,7 +4224,7 @@
         "h": 2,
         "w": 24,
         "x": 0,
-        "y": 124
+        "y": 166
       },
       "id": 361,
       "mode": "html",
@@ -5334,7 +4255,7 @@
         "h": 11,
         "w": 24,
         "x": 0,
-        "y": 126
+        "y": 168
       },
       "hiddenSeries": false,
       "id": 218,
@@ -5713,7 +4634,7 @@
         "h": 2,
         "w": 24,
         "x": 0,
-        "y": 137
+        "y": 179
       },
       "id": 452,
       "mode": "html",
@@ -5744,7 +4665,7 @@
         "h": 11,
         "w": 24,
         "x": 0,
-        "y": 139
+        "y": 181
       },
       "hiddenSeries": false,
       "id": 279,
@@ -5997,7 +4918,7 @@
         "h": 2,
         "w": 24,
         "x": 0,
-        "y": 150
+        "y": 192
       },
       "id": 553,
       "mode": "html",
@@ -6028,7 +4949,7 @@
         "h": 11,
         "w": 24,
         "x": 0,
-        "y": 152
+        "y": 194
       },
       "hiddenSeries": false,
       "id": 280,
@@ -6767,6 +5688,6 @@
   "timezone": "browser",
   "title": "Gatling Report",
   "uid": "gatling",
-  "version": 3,
+  "version": 11,
   "description": "Gatling Report"
 }
